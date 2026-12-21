@@ -1,0 +1,44 @@
+Simulation ID: buck-converter-complete-1-2026.12.21-123555
+Started:      2026-12-21T12:35:55+01:00
+Host:         xox
+User:         xox
+Working dir:  /home/xox/Desktop/ngspice-simulation-recorder/circuits/buck-converter
+Project root: /home/xox/Desktop/ngspice-simulation-recorder
+Circuit file: /home/xox/Desktop/ngspice-simulation-recorder/circuits/buck-converter/complete-1.cir
+Command:      ngspice '' /home/xox/Desktop/ngspice-simulation-recorder/circuits/buck-converter/complete-1.cir
+
+--- ngspice version ---
+******
+** ngspice-43 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2024, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+
+--- OS ---
+Ubuntu 22.04.5 LTS
+
+--- Kernel ---
+Linux xox 6.8.0-149-generic #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC  x86_64 x86_64 x86_64 GNU/Linux
+
+--- Archived dependencies ---
+SPICE models: models/ (copied)
+.spiceinit: copied
+
+--- Git state at start of run ---
+Repository: /home/xox/Desktop/ngspice-simulation-recorder
+HEAD:       3768ab6bdf3a01b3879e40f1a66929119e4a6d1cdfa00b58426f94bfdaca4c0a
+Working tree status:
+?? ../../.obsidian/
+?? ../
+?? ../../simulations/
+?? ../../tools/
+
+Uncommitted tracked changes (unstaged):
+
+Staged changes:
+
+Finished:     2026-12-21T12:41:41+01:00
+Exit status:  0

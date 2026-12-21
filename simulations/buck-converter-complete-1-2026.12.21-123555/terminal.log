@@ -1,0 +1,474 @@
+Script started on 2026-12-21 12:35:55+01:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="148" LINES="19"]
+******
+** ngspice-43 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2024, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Fri Dec 26 09:09:33 UTC 2025
+******
+
+Note: Compatibility modes selected: ps
+
+
+Circuit: Buck Converter Complete - Sawtooth, 5 mA, 10k-Q101_b, Gate Driver Change
+
+Option cshunt: 66 capacitors added with 1e-12 F each
+Warning: Model issue on line 115 :
+  .model xu1.xmn17:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+
+Warning: Model issue on line 115 :
+  .model xu1.xmn16:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+
+Warning: Model issue on line 201 :
+  .model xu1.xmp16:tlc55x_pmosd_hv pmos level=3 l=10u w=100u kp=    3.0000 ...
+unrecognized parameter (lambda) - ignored
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+net-_q205-c_                           11.9356
+net-_q202-b_                           11.9353
+net-_q205-b_                           11.2816
+net-_d2-a_                                  12
+vout+                                  3.04883
+vin-                                       3.6
+buck_out                           0.000424786
+gate                                    11.463
+xq301.9                               -0.20449
+xq301.7                                11.4627
+xq301.8                                     12
+net-_d301-k_                          -0.20449
+xq301.5                               -11.6672
+xq301.4                                      0
+xq301.10                              -11.6672
+xq301.11                              -11.6672
+xq301.6                               -11.6672
+net-_d202-k_                            11.463
+net-_d202-a_                            11.463
+xd203.3                               -1.13696
+net-_d2-k_                             11.3043
+net-_d3-k_                             10.6086
+sawtooth                               2.16461
+net-_q1-e_                             11.2977
+net-_q101-b_                           2.15097
+net-_r901-pad2_                        2.28039
+xu1.resi                                    12
+xu1.trgi                               2.16418
+xu1.thri                               2.16413
+xu1.conti                              7.99987
+net-_d1-a_                             7.99987
+xu1.qff                                      1
+xu1.gout                           1.46618e-06
+xu1.trgo                               4.65242
+xu1.xmn3.10                               0.14
+xu1.23                                0.169698
+xu1.thrs                               7.40329
+xu1.xmn5.10                               0.14
+xu1.25                                0.151076
+xu1.reso                           0.000241045
+xu1.15                               0.0395361
+xu1.xmp9.10                              11.15
+xu1.xmp6.10                              11.15
+xu1.trgs                               4.65305
+xu1.xmp5.10                              11.15
+xu1.thro                               11.9952
+xu1.xmp1.10                              11.86
+xu1.29                                 11.8124
+xu1.xib.gb_int1                     3.9529e-08
+xu1.xrsff.xu1.out_vmeas_0         -9.5822e-146
+xu1.xrsff.xu1.eout_int1           -9.5822e-146
+xu1.30                            -9.5822e-146
+xu1.xrsff.xu2.out_vmeas_2                    1
+xu1.xrsff.xu2.eout_int1                      1
+xu1.xrsff.xu2.1                      0.0896861
+xu1.xrsff.xu2.e1_int1                0.0896861
+net-_d1-k_                                  12
+xu1.trgc                               3.99994
+xu1.32                                 1.99997
+xu1.33                                  5.9999
+xu1.34                                 9.99993
+net-_r701-pad2_                        6.67439
+net-_q703-b_                          0.668912
+net-_q101-e_                           2.93071
+net-_q101-c_                           11.9942
+net-_q605-b_                           11.3507
+b.xu1.xrsff.xu2.be1#branch         8.47033e-22
+b.xu1.xrsff.xu2.beout#branch       6.77626e-21
+v.xu1.xrsff.xu2.v_eout#branch           -2e-12
+b.xu1.xrsff.xu1.beout#branch     -6.59481e-149
+v.xu1.xrsff.xu1.v_eout#branch    -9.58227e-147
+b.xu1.xib.bgb#branch                         0
+v.xu1.xmp1.v1#branch               6.26558e-07
+v.xu1.xmn5.v1#branch               7.76747e-08
+v.xu1.xmn3.v1#branch               1.00217e-06
+v.xq301.vfi1#branch                3.55197e-08
+v.xq301.vfi2#branch               -1.30396e-05
+l301#branch                           0.053364
+e.xu1.xrsff.xu2.e1#branch                    0
+e.xu1.xrsff.xu2.eout#branch             -2e-12
+e.xu1.xrsff.xu1.eout#branch      -9.64822e-147
+e.xq301.ev16#branch                1.31836e-05
+v.xu1.xmp5.v1#branch               6.50695e-10
+v.xu1.xmp6.v1#branch               1.10089e-09
+v.xu1.xmp9.v1#branch               1.11598e-09
+v2#branch                            -0.019954
+v.xd203.vz#branch                  3.44006e-08
+vtest#branch                      -1.97842e-05
+
+ Reference value :  3.98000e-02 Reference value :  3.99307e-02
+No. of Data Rows : 2923
+----------------------------------------
+Buck Converter Complete - Sawtooth, 5 mA, 10k to Q101_b, Gate Driver Change
+with Vin- fixed to 3.6 v
+Error: vin-: no such variable.
+
+
+Simulation timestamp: 2026.12.21-12:37:12
+
+Changing from former
+C2 = 4.7nF
+R1 = 820 ohm
+to now:
+C2 = 18 nF
+R1 = 180 ohm
+----------------------------------------
+
+Print Test:
+R1 (ohm): @r1[resistance] = 1.800000e+02
+C2 (F): @c2[capacitance] = 1.800000e-08
+
+R201 Net-_D202-K_ Gate 10 (instead of 22)
+R202 Net-_D202-A_ Gate 5 (instad of 10)
+
+Sawtooth generator: frequency, amplitude and capacitor charging current.
+ir1_avg             =  5.014462e-03 from=  3.500000e-02 to=  4.000000e-02
+ir1_max             =  5.032377e-03 at=  3.984019e-02
+ir1_min             =  5.006083e-03 at=  3.984019e-02
+
+The file "ir1.svg" has the Scalable Vector Graphics format.
+vr1_avg             =  7.020246e-01 from=  3.500000e-02 to=  4.000000e-02
+vr1_max             =  7.045327e-01 at=  3.984019e-02
+vr1_min             =  7.008516e-01 at=  3.984019e-02
+EXISTING MEASUREMENTS FROM PREVIOUS SIMULATIONS (plus addings):
+SAWTOOTH
+t_saw               =  4.577621e-05 targ=  3.986545e-02 trig=  3.981967e-02
+f_saw = 2.184541e+04
+saw_min             =  1.895535e-02 at=  3.993902e-02
+saw_max             =  8.178963e+00 at=  3.984019e-02
+saw_pp = 8.160008e+00
+Current through the new 10 kΩ series resistor:
+iq101_in_avg        =  8.570055e-05 from=  3.500000e-02 to=  4.000000e-02
+iq101_in_min        =  -2.761380e-04 at=  3.984052e-02
+iq101_in_max        =  2.861074e-04 at=  3.984019e-02
+
+The file "iq101_in.svg" has the Scalable Vector Graphics format.
+
+The file "sawtooth_netq101b.svg" has the Scalable Vector Graphics format.
+Q101 base input: min, max:
+q101_min            =  2.302732e-02 at=  3.993904e-02
+q101_max            =  5.317990e+00 at=  3.984019e-02
+Q101 base-emitter voltage: min, max:
+vbe_q101_min        =  -2.907642e+00 at=  3.993904e-02
+vbe_q101_max        =  6.760944e-01 at=  3.984019e-02
+Gate Driver:
+
+The file "vout+_gate.svg" has the Scalable Vector Graphics format.
+Power Output Stage:
+buck_out_avg        =  6.431324e+00 from=  3.500000e-02 to=  4.000000e-02
+buck_out_final      =  6.432186e+00
+
+The file "gate_net_d2-a.svg" has the Scalable Vector Graphics format.
+LOAD:
+iout_avg            =  8.039155e-01 from=  3.500000e-02 to=  4.000000e-02
+pout_avg            =  5.170241e+00 from=  3.500000e-02 to=  4.000000e-02
+vin_test_avg        =  3.600000e+00 from=  3.500000e-02 to=  4.000000e-02
+
+The file "buck_out.svg" has the Scalable Vector Graphics format.
+[?2004hngspice 474 -> 
+[?2004l[?2004hngspice 474 -> 
+[?2004l[?2004hngspice 474 -> 
+[?2004l[?2004hngspice 474 -> display
+[?2004lHere are the vectors currently active:
+
+Title: Buck Converter Complete - Sawtooth, 5 mA, 10k-Q101_b, Gate Driver Change
+Name: tran1 (Transient Analysis)
+Date: Mon Dec 21 12:35:56  2026
+
+    b.xu1.xib.bgb#branch: current, real, 2923 long
+    b.xu1.xrsff.xu1.beout#branch: current, real, 2923 long
+    b.xu1.xrsff.xu2.be1#branch: current, real, 2923 long
+    b.xu1.xrsff.xu2.beout#branch: current, real, 2923 long
+    buck_out            : voltage, real, 2923 long
+    buck_out_avg        : notype, real, 1 long
+    buck_out_final      : notype, real, 1 long
+    e.xq301.ev16#branch : current, real, 2923 long
+    e.xu1.xrsff.xu1.eout#branch: current, real, 2923 long
+    e.xu1.xrsff.xu2.e1#branch: current, real, 2923 long
+    e.xu1.xrsff.xu2.eout#branch: current, real, 2923 long
+    f_saw               : notype, real, 1 long
+    gate                : voltage, real, 2923 long
+    iout                : notype, real, 2923 long
+    iout_avg            : notype, real, 1 long
+    iq101_in            : notype, real, 2923 long
+    iq101_in_avg        : notype, real, 1 long
+    iq101_in_max        : notype, real, 1 long
+    iq101_in_min        : notype, real, 1 long
+    ir1                 : notype, real, 2923 long
+    ir1_avg             : notype, real, 1 long
+    ir1_max             : notype, real, 1 long
+    ir1_min             : notype, real, 1 long
+    l301#branch         : current, real, 2923 long
+    net-_d1-a_          : voltage, real, 2923 long
+    net-_d1-k_          : voltage, real, 2923 long
+    net-_d2-a_          : voltage, real, 2923 long
+    net-_d2-k_          : voltage, real, 2923 long
+    net-_d202-a_        : voltage, real, 2923 long
+    net-_d202-k_        : voltage, real, 2923 long
+    net-_d3-k_          : voltage, real, 2923 long
+    net-_d301-k_        : voltage, real, 2923 long
+    net-_q1-e_          : voltage, real, 2923 long
+    net-_q101-b_        : voltage, real, 2923 long
+    net-_q101-c_        : voltage, real, 2923 long
+    net-_q101-e_        : voltage, real, 2923 long
+    net-_q202-b_        : voltage, real, 2923 long
+    net-_q205-b_        : voltage, real, 2923 long
+    net-_q205-c_        : voltage, real, 2923 long
+    net-_q605-b_        : voltage, real, 2923 long
+    net-_q703-b_        : voltage, real, 2923 long
+    net-_r701-pad2_     : voltage, real, 2923 long
+    net-_r901-pad2_     : voltage, real, 2923 long
+    pout                : notype, real, 2923 long
+    pout_avg            : notype, real, 1 long
+    q101_max            : notype, real, 1 long
+    q101_min            : notype, real, 1 long
+    r_now               : notype, real, 2923 long
+    saw_max             : notype, real, 1 long
+    saw_min             : notype, real, 1 long
+    saw_pp              : notype, real, 1 long
+    sawtooth            : voltage, real, 2923 long
+    t_saw               : notype, real, 1 long
+    time                : time, real, 2923 long [default scale]
+    v.xd203.vz#branch   : current, real, 2923 long
+    v.xq301.vfi1#branch : current, real, 2923 long
+    v.xq301.vfi2#branch : current, real, 2923 long
+    v.xu1.xmn3.v1#branch: current, real, 2923 long
+    v.xu1.xmn5.v1#branch: current, real, 2923 long
+    v.xu1.xmp1.v1#branch: current, real, 2923 long
+    v.xu1.xmp5.v1#branch: current, real, 2923 long
+    v.xu1.xmp6.v1#branch: current, real, 2923 long
+    v.xu1.xmp9.v1#branch: current, real, 2923 long
+    v.xu1.xrsff.xu1.v_eout#branch: current, real, 2923 long
+    v.xu1.xrsff.xu2.v_eout#branch: current, real, 2923 long
+    v2#branch           : current, real, 2923 long
+    vbe_q101            : notype, real, 2923 long
+    vbe_q101_max        : notype, real, 1 long
+    vbe_q101_min        : notype, real, 1 long
+    vin-                : voltage, real, 2923 long
+    vin_test_avg        : notype, real, 1 long
+    vout+               : voltage, real, 2923 long
+    vr1                 : notype, real, 2923 long
+    vr1_avg             : notype, real, 1 long
+    vr1_max             : notype, real, 1 long
+    vr1_min             : notype, real, 1 long
+    vtest#branch        : current, real, 2923 long
+    xd203.3             : voltage, real, 2923 long
+    xq301.10            : voltage, real, 2923 long
+    xq301.11            : voltage, real, 2923 long
+    xq301.4             : voltage, real, 2923 long
+    xq301.5             : voltage, real, 2923 long
+    xq301.6             : voltage, real, 2923 long
+    xq301.7             : voltage, real, 2923 long
+    xq301.8             : voltage, real, 2923 long
+    xq301.9             : voltage, real, 2923 long
+    xu1.15              : voltage, real, 2923 long
+    xu1.23              : voltage, real, 2923 long
+    xu1.25              : voltage, real, 2923 long
+    xu1.29              : voltage, real, 2923 long
+    xu1.30              : voltage, real, 2923 long
+    xu1.32              : voltage, real, 2923 long
+    xu1.33              : voltage, real, 2923 long
+    xu1.34              : voltage, real, 2923 long
+    xu1.conti           : voltage, real, 2923 long
+    xu1.gout            : voltage, real, 2923 long
+    xu1.qff             : voltage, real, 2923 long
+    xu1.resi            : voltage, real, 2923 long
+    xu1.reso            : voltage, real, 2923 long
+    xu1.thri            : voltage, real, 2923 long
+    xu1.thro            : voltage, real, 2923 long
+    xu1.thrs            : voltage, real, 2923 long
+    xu1.trgc            : voltage, real, 2923 long
+    xu1.trgi            : voltage, real, 2923 long
+    xu1.trgo            : voltage, real, 2923 long
+    xu1.trgs            : voltage, real, 2923 long
+    xu1.xib.gb_int1     : voltage, real, 2923 long
+    xu1.xmn3.10         : voltage, real, 2923 long
+    xu1.xmn5.10         : voltage, real, 2923 long
+    xu1.xmp1.10         : voltage, real, 2923 long
+    xu1.xmp5.10         : voltage, real, 2923 long
+    xu1.xmp6.10         : voltage, real, 2923 long
+    xu1.xmp9.10         : voltage, real, 2923 long
+    xu1.xrsff.xu1.eout_int1: voltage, real, 2923 long
+    xu1.xrsff.xu1.out_vmeas_0: voltage, real, 2923 long
+    xu1.xrsff.xu2.1     : voltage, real, 2923 long
+    xu1.xrsff.xu2.e1_int1: voltage, real, 2923 long
+    xu1.xrsff.xu2.eout_int1: voltage, real, 2923 long
+    xu1.xrsff.xu2.out_vmeas_2: voltage, real, 2923 long
+[?2004hngspice 475 -> [7malter R1 1k[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Calter R1 1k
+[A
+[?2004l[?2004hngspice 476 -> [7maltermod Q1 BF=200[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Caltermod Q1 BF=200
+[?2004l[?2004hngspice 477 -> [7mtran 0.1us 2ms[27mtran 0.1us 2ms
+[?2004lReducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+net-_q205-c_                           11.9356
+net-_q202-b_                           11.9356
+net-_q205-b_                           11.2816
+net-_d2-a_                                  12
+vout+                                  3.04778
+vin-                                       3.6
+buck_out                               55.5049
+gate                                   11.9698
+xq301.9                              -0.446016
+xq301.7                                11.9698
+xq301.8                                     12
+net-_d301-k_                         -0.446016
+xq301.5                               -12.4158
+xq301.4                                      0
+xq301.10                              -12.4158
+xq301.11                              -12.4158
+xq301.6                               -12.4158
+net-_d202-k_                           11.9698
+net-_d202-a_                           11.9698
+xd203.3                              -0.630165
+net-_d2-k_                             11.3042
+net-_d3-k_                             10.6084
+sawtooth                            0.00470146
+net-_q1-e_                             11.2534
+net-_q101-b_                        0.00471637
+net-_r901-pad2_                        2.28039
+xu1.resi                                    12
+xu1.trgi                            0.00470146
+xu1.thri                            0.00470329
+xu1.conti                              1.08051
+net-_d1-a_                            0.649255
+xu1.qff                            4.47961e-84
+xu1.gout                                    12
+xu1.trgo                               1.18677
+xu1.xmn3.10                               0.14
+xu1.23                                0.164358
+xu1.thrs                              0.484525
+xu1.xmn5.10                               0.14
+xu1.25                                0.151077
+xu1.reso                           0.000241045
+xu1.15                               0.0395361
+xu1.xmp9.10                              11.15
+xu1.xmp6.10                              11.15
+xu1.trgs                                1.1888
+xu1.xmp5.10                              11.15
+xu1.thro                               10.0473
+xu1.xmp1.10                              11.86
+xu1.29                                 11.8131
+xu1.xib.gb_int1                     3.9529e-08
+xu1.xrsff.xu1.out_vmeas_0         7.29734e-188
+xu1.xrsff.xu1.eout_int1           7.29734e-188
+xu1.30                            7.29734e-188
+xu1.xrsff.xu2.out_vmeas_2          4.47961e-84
+xu1.xrsff.xu2.eout_int1            4.47961e-84
+xu1.xrsff.xu2.1                      0.0896861
+xu1.xrsff.xu2.e1_int1                0.0896861
+net-_d1-k_                          0.00753727
+xu1.trgc                              0.540237
+xu1.32                                0.270121
+xu1.33                                0.810373
+xu1.34                                 6.54026
+net-_r701-pad2_                        6.67439
+net-_q703-b_                          0.668912
+net-_q101-e_                           2.93068
+net-_q101-c_                           11.9942
+net-_q605-b_                           11.3507
+b.xu1.xrsff.xu2.be1#branch        -1.69407e-21
+b.xu1.xrsff.xu2.beout#branch       1.62939e-88
+v.xu1.xrsff.xu2.v_eout#branch       1.8826e-85
+b.xu1.xrsff.xu1.beout#branch      5.02229e-191
+v.xu1.xrsff.xu1.v_eout#branch     7.29739e-189
+b.xu1.xib.bgb#branch              -8.07794e-28
+v.xu1.xmp1.v1#branch               1.23274e-06
+v.xu1.xmn5.v1#branch               7.69865e-08
+v.xu1.xmn3.v1#branch               8.21715e-07
+v.xq301.vfi1#branch                -1.8735e-09
+v.xq301.vfi2#branch                1.13526e-06
+l301#branch                            2.44537
+e.xu1.xrsff.xu2.e1#branch                    0
+e.xu1.xrsff.xu2.eout#branch        1.88423e-85
+e.xu1.xrsff.xu1.eout#branch       7.34762e-189
+e.xq301.ev16#branch               -1.14048e-06
+v.xu1.xmp5.v1#branch                9.9712e-10
+v.xu1.xmp6.v1#branch               1.10089e-09
+v.xu1.xmp9.v1#branch               1.11598e-09
+v2#branch                           -0.0173218
+v.xd203.vz#branch                  3.30191e-09
+vtest#branch                      -2.04901e-05
+
+ Reference value :  0.00000e+00 Reference value :  2.36640e-04 Reference value :  4.72963e-04 Reference value :  6.92722e-04 Reference value :  9.14921e-04 Reference value :  1.12291e-03 Reference value :  1.33735e-03 Reference value :  1.55916e-03 Reference value :  1.78223e-03 Reference value :  1.99028e-03
+No. of Data Rows : 21587
+[?2004hngspice 478 -> [7mplot V(out)[27mplot V(out)
+[?2004lError: no such vector out
+  in term: v(out)
+
+[?2004hngspice 479 -> plot V(out)Bout)uout)cout)kout)_out)Oout)[1Put)
+[?2004l[?2004hngspice 480 -> [7mmeas tran VOUT_AVG AVG V(out) FROM=1ms TO=2ms[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cmeas tran VOUT_AVG AVG V(out) FROM=1ms TO=2ms
+[?2004l
+Error: measure  VOUT_AVG  AVG(TRIG) : no such vector as 'V(out)'
+ meas tran VOUT_AVG AVG V(out) FROM=1ms TO=2ms failed!
+
+[?2004hngspice 481 -> meas tran VOUT_AVG AVG V(out) FROM=1ms TO=2ms[C[1P[1@B[C[1@u[1@c[1@k[1@_[1@O[1P[1@u
+[?2004lVOUT_AVG            =  -5.197996e+00 from=  1.000000e-03 to=  2.000000e-03
+[?2004hngspice 482 -> [7mhardcopy output.svg V(out)[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Chardcopy output.svg V(out)Bout)uout)cout)kout)_out)Oout)[1Put)
+[?2004l
+The file "output.svg" has the Scalable Vector Graphics format.
+[?2004hngspice 483 -> [7mwrite output.raw V(out) I(R1)[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cwrite output.raw V(out) I(R1)[1P[1@B[C[1@u[1@c[1@k[1@_[1@O
+[?2004l
+Error: no such function as i,
+    or i(R1) is not available.
+[?2004hngspice 484 -> write output.raw V(Buck_Out) I(R1)[C[1PI(R1)[1P(R1)[1PR1)[1P1)[1P)[K
+[?2004lbinary raw file "output.raw"
+[?2004hngspice 485 -> quit
+[?2004lngspice-43 done
+
+Script done on 2026-12-21 12:41:41+01:00 [COMMAND_EXIT_CODE="0"]

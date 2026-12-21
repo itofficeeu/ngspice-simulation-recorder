@@ -29,7 +29,7 @@ The recorder currently collects:
 * External SPICE model files from the circuit's `models/` directory.
 * ngspice configuration (`.spiceinit`).
 * Project README snapshot.
-* ngspice terminal output, including warnings and errors.
+* Complete ngspice terminal session, including commands entered, output, warnings and errors.
 * Simulation start and finish timestamps.
 * ngspice version.
 * Operating system and kernel information.
@@ -146,7 +146,7 @@ simulations/
 | `generated/` | Files created or modified during the simulation |
 | `README.md` | Obsidian-compatible simulation record |
 | `metadata.txt` | Simulation and system metadata |
-| `terminal.log` | Recorded ngspice terminal session |
+| `terminal.log` | Complete recorded ngspice terminal session, including commands entered and simulation output. |
 | `git-head.txt` | Git commit reference |
 | `git-status.txt` | Git working tree status |
 | `SHA256SUMS` | SHA-256 checksums of archived files |
