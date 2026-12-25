@@ -1,0 +1,22 @@
+.title Comparator or Diff. Amp. Demo
+.include "models/standard.lib"
+
+Q2 Vout+ Vin- Net-_Q1-E_ 2n3904
+Q4 Net-_Q1-E_ Net-_Q3-B_ 0 2n3904
+Q6 Net-_Q1-C_ Net-_Q5-B_ Net-_Q5-E_ 2N3906
+Q7 Vout+ Net-_Q5-B_ Net-_Q5-E_ 2N3906
+Q1 Net-_Q1-C_ Vin+ Net-_Q1-E_ 2n3904
+Q3 Net-_Q3-B_ Net-_Q3-B_ 0 2n3904
+V3 Vin+ 0 pwl="0 0 49.9u 8.2 50u 0" r=0
+R31 Net-_Q5-E_ Net-_R31-Pad2_ 2.3k
+R32 Net-_R31-Pad2_ Net-_Q3-B_ 950
+V2 Net-_Q5-E_ 0 DC 12 
+Q5 Net-_Q5-B_ Net-_Q5-B_ Net-_Q5-E_ 2N3906
+C1 Net-_Q5-E_ 0 0.1u
+R1 Net-_Q5-B_ 0 11.3k
+C2 Net-_Q5-E_ 0 1u
+R8 Net-_R8-Pad1_ Net-_R4-Pad1_ 4.7k
+R7 Vin- 0 5000
+V1 Net-_R8-Pad1_ 0 DC 12 
+R4 Net-_R4-Pad1_ Vin- 0
+.end

@@ -1,0 +1,82 @@
+Simulation ID: Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-183309
+Started:      2026-12-25T18:33:09+01:00
+Working dir:  circuits/Sawtooth_Generator_555_Build
+Circuit file: circuits/Sawtooth_Generator_555_Build/ngspice-adapted.cir
+Command:      ngspice -b circuits/Sawtooth_Generator_555_Build/ngspice-adapted.cir
+
+--- ngspice version ---
+******
+** ngspice-43 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2024, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+
+--- OS ---
+Ubuntu 22.04.5 LTS
+
+--- Archived dependencies ---
+SPICE models: models/ (copied)
+.spiceinit: copied
+
+--- Git ---
+Repository: ngspice-simulation-recorder
+Branch:    main
+Commit:    c2568c1
+Changes:
+ M README.md
+ D circuits/buck-converter/buck_out.svg
+ D circuits/buck-converter/complete-1.cir
+ D circuits/buck-converter/gate_net_d2-a.svg
+ D circuits/buck-converter/iq101_in.svg
+ D circuits/buck-converter/ir1.svg
+ M circuits/buck-converter/models/irf9540npbf.lib
+ D circuits/buck-converter/output.raw
+ D circuits/buck-converter/output.svg
+ M circuits/buck-converter/readme.md
+ D circuits/buck-converter/sawtooth_netq101b.svg
+ D circuits/buck-converter/vout+_gate.svg
+ M tools/ngspice-record.sh
+?? circuits/Diff_Amp_-_Build/
+?? circuits/Sawtooth_Generator_555_Build/
+?? circuits/buck-converter/Buck_Converter_Complete.cir
+?? circuits/buck-converter/Buck_Converter_Complete.kicad_pcb
+?? circuits/buck-converter/Buck_Converter_Complete.kicad_pro
+?? circuits/buck-converter/Buck_Converter_Complete.kicad_sch
+?? circuits/buck-converter/_a-tool-pdf-to-png.sh
+?? circuits/buck-converter/_a-tool-svg-to-png.sh
+?? circuits/buck-converter/ngspice-adapted.cir
+?? circuits/buck-converter/sim-buck_out.svg
+?? circuits/buck-converter/sim-gate_net_d2-a.svg
+?? circuits/buck-converter/sim-ic202.svg
+?? circuits/buck-converter/sim-ic202_ic203-17.svg
+?? circuits/buck-converter/sim-ic202_ic203-19.svg
+?? circuits/buck-converter/sim-ic202_ic203_vbe202_vbe203_vgs-fall.svg
+?? circuits/buck-converter/sim-ic202_ic203_vbe202_vbe203_vgs-rise.svg
+?? circuits/buck-converter/sim-ic203.svg
+?? circuits/buck-converter/sim-id204_baker_clamp_zoom.svg
+?? circuits/buck-converter/sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-17.svg
+?? circuits/buck-converter/sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-19.svg
+?? circuits/buck-converter/sim-power-switching-fall.svg
+?? circuits/buck-converter/sim-power-switching-rise.svg
+?? circuits/buck-converter/sim-q202-vbe-vbc.svg
+?? circuits/buck-converter/sim-switching-fall.svg
+?? circuits/buck-converter/sim-switching-rise.svg
+?? circuits/buck-converter/sim-vbc202_1_baker_clamp_zoom.svg
+?? circuits/buck-converter/sim-vbc202_2_baker_clamp_zoom.svg
+?? circuits/buck-converter/sim-vbc202_vbc203-39.svg
+?? circuits/buck-converter/sim-vbe202_vbe203-39.svg
+?? circuits/buck-converter/sim-vce-switching-fall.svg
+?? circuits/buck-converter/sim-vce-switching-rise.svg
+?? circuits/buck-converter/sim-vce202_vce203-39.svg
+?? circuits/buck-converter/sim-vout+_gate.svg
+?? tools/_a-tool-pdf-to-png.sh
+?? tools/_a-tool-pdf-to-png_README.md
+?? tools/_a-tool-svg-to-png.sh
+?? tools/_a-tool-svg-to-png_README.md
+?? tools/ngspice-recorder_README.md
+
+Finished:     2026-12-25T18:33:10+01:00
+Exit status:  0

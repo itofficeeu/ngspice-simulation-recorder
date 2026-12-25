@@ -1,0 +1,525 @@
+.title Buck Converter Complete - Sawtooth, 5 mA, 10k-Q101_b, Gate Driver Change
+.include "models/1N5817.lib"
+.include "models/1N5822RL.lib"
+.include "models/TLC555_6.LIB"
+.include "models/irf9540npbf.lib"
+.include "models/standard.lib"
+.include "models/zener.lib"
+.model __D3 D
+.model __D2 D
+.model __D1 D
+.model __D204 D
+
+
+.options reltol=0.005 abstol=1e-9 vntol=1e-4 gmin=1e-10 cshunt=1e-12 method=gear
+Q1 Sawtooth Net-_D3-K_ Net-_Q1-E_ 2N3906
+C2 Sawtooth 0 18n
+R2 Net-_D3-K_ 0 2.2k
+R1 Net-_D2-A_ Net-_Q1-E_ 180
+D2 Net-_D2-A_ Net-_D2-K_ __D2
+D3 Net-_D2-K_ Net-_D3-K_ __D3
+V1 Net-_D2-A_ 0 DC 12 
+R903 Net-_Q101-B_ Sawtooth 10k
+C901 Net-_D2-A_ 0 0.1u
+C902 Net-_D2-A_ 0 1u
+C1 Net-_D2-A_ 0 0.1u
+Q704 Net-_Q101-E_ Net-_Q703-B_ 0 2n3904
+R702 Net-_R701-Pad2_ Net-_Q703-B_ 5.3k
+Q703 Net-_Q703-B_ Net-_Q703-B_ 0 2n3904
+R701 Net-_D2-A_ Net-_R701-Pad2_ 4.7k
+Q607 Vout+ Net-_Q605-B_ Net-_D2-A_ 2N3906
+Q606 Net-_Q101-C_ Net-_Q605-B_ Net-_D2-A_ 2N3906
+Q101 Net-_Q101-C_ Net-_Q101-B_ Net-_Q101-E_ 2n3904
+Q102 Vout+ Vin- Net-_Q101-E_ 2n3904
+D1 Net-_D1-A_ Net-_D1-K_ __D1
+XU1 Sawtooth Net-_D1-A_ Sawtooth Net-_D2-A_ Net-_D1-K_ Sawtooth Net-_D2-A_ 0 TLC555_6
+R601 Net-_Q605-B_ 0 12k
+Q605 Net-_Q605-B_ Net-_Q605-B_ Net-_D2-A_ 2N3906
+Q203 Net-_Q203-C_ Net-_D204-A_ Net-_D202-K_ 2N3906
+V202 Net-_D2-A_ Net-_Q202-C_ DC 0 
+R_VSENSEGATE_290 Net-_D203-K_ Gate 0
+D202 Net-_D202-A_ Net-_D202-K_ D1n5817
+V203 Net-_Q203-C_ 0 DC 0 
+XD203 0 Net-_D203-K_ DI_ZM4744A
+R202 Net-_D202-A_ Net-_D203-K_ 0
+R201 Net-_D202-K_ Net-_D203-K_ 0
+V2 Vin- 0 DC 3.6 
+XQ301 Net-_D301-K_ Gate Net-_D2-A_ irf9540npbf
+L301 Net-_D301-K_ Buck_Out 470u
+D301 0 Net-_D301-K_ D1n5822rl
+C301 Buck_Out 0 1000u
+C304 Net-_D2-A_ 0 10u
+C305 Net-_D2-A_ 0 470u
+R304 Net-_D2-A_ Gate 10k
+R215 Vout+ Net-_Q205-B_ 33k
+C302 Buck_Out 0 100u
+R301 Buck_Out Net-_R301-Pad2_ 4.7k
+C303 Buck_Out 0 10u
+R_load901 Buck_Out 0 8
+R302 Net-_R301-Pad2_ Net-_R302-Pad2_ 2500
+R303 Net-_R302-Pad2_ 0 2500
+Q205 Net-_Q205-C_ Net-_Q205-B_ Net-_D2-A_ 2N3906
+R214 Net-_Q205-C_ 0 470
+R208 Net-_Q205-C_ Net-_D204-A_ 100
+V204 Net-_D2-A_ Net-_D204-K_ DC 0 
+Q202 Net-_Q202-C_ Net-_D204-A_ Net-_D202-K_ 2n3904
+D204 Net-_D204-A_ Net-_D204-K_ __D204
+
+
+* Smooth transition over ~100 us centered at 15 ms (up to 100) and 20 ms (back to 8)
+* netlist substitute to simulate load changes:
+*R_load901 Buck_Out 0 R = '8 + 8 * 0.5 * (tanh((time - 15m)/50u) - tanh((time - 20m)/50u))'
+* Rember to reflect this in the plots further down (let r_now = ...).
+
+
+.control
+
+setcs circuitname = "Buck Converter Complete - Sawtooth, 5 mA, 10k to Q101_b, Gate Driver Change"
+
+* The -n parameter drops next-line command at the end. So next echo comes in the same line.
+echo ""
+echo "---------------------------------------------------------------------------"
+echo "$circuitname"
+echo "---------------------------------------------------------------------------"
+echo ""
+echo -n "Simulation Timestamp: "
+echo `date "+%Y.%m.%d-%H:%M:%S"`
+echo ""
+
+let tstart = 16.9e-3
+let tstop  = 20e-3
+
+echo "tstart = $&tstart"
+echo "tstop = $&tstop"
+echo ""
+
+tran 0.1us $&tstop $&tstart
+
+* The -n parameter drops next-line command at the end. So next echo comes in the same line.
+echo ""
+echo "---------------------------------------------------------------------------"
+echo "$circuitname"
+echo "---------------------------------------------------------------------------"
+echo ""
+echo -n "Simulation Timestamp: "
+echo `date "+%Y.%m.%d-%H:%M:%S"`
+echo ""
+echo "tstart = $&tstart"
+echo "tstop = $&tstop"
+
+
+echo ""
+echo "========================================="
+echo ""
+echo "SIMULATION GOALS AND CHANGE LOG"
+echo ""
+echo " * Reducing R201 and R202 to zero Ohm."
+echo "   -> Didn't disturb the simulation noticeably. Left at 0 Ohm until further."
+echo "   (Originally: R201 = 22 and R202 = 10)"
+echo ""
+echo " * Seeing if reducing R208 from 1k to 100 Ohm makes the switching faster"
+echo "   = SUCCESS ! -> Next experiment:"
+echo ""
+echo " * Seeing if reducing R214 from 1.5k to 470 Ohm"
+echo "   makes the switching on/off more equal in duration."
+echo "   R214 = 470 Ohm - Successful, at first. - Check short current rush 300 mA on base"
+echo ""
+echo " * Short current rush 300 mA on base"
+echo "   -> Result: Various measurements did not reveal poteential danger."
+echo ""
+echo " * Baker clamp on q202(NPN) - from base to collector(Vcc)"
+echo "   -> Result: Does not improve anything in the simulation = Cancelled."
+echo ""
+echo "Current Test:"
+echo " * None"
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Parameters Log for the Current Simulation"
+let vinminus_dc = @V2[dc]
+echo "Vin- DC = $&vinminus_dc V"
+*echo -n " * R1 (ohm): "
+*print @R1[resistance]
+*echo -n " * C2 (F): "
+*print @C2[capacitance]
+*echo ""
+
+
+echo ""
+echo "========================================="
+echo ""
+echo "MEASUREMENTS AND PLOTS"
+echo ""
+* Output to graphs / plots via hardcopy command - use SVG format as standard.
+* Alternative format is .ps, but comes with white background.
+set hcopydevtype = svg
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Sawtooth generator"
+echo "- Frequency, amplitude and capacitor charging current."
+echo ""
+
+* SAWTOOTH CHARGING CURRENT THROUGH R1
+echo " * Sawtooth charging current through R1"
+echo ""
+let IR1 = (v("Net-_D2-A_") - v("Net-_Q1-E_")) / 180
+meas tran IR1_avg AVG IR1 FROM=$&tstart TO=$&tstop
+meas tran IR1_max MAX IR1 FROM=$&tstart TO=$&tstop
+meas tran IR1_min MIN IR1 FROM=$&tstart TO=$&tstop
+
+let VR1 = v("Net-_D2-A_") - v("Net-_Q1-E_")
+meas tran VR1_avg AVG VR1 FROM=$&tstart TO=$&tstop
+meas tran VR1_max MAX VR1 FROM=$&tstart TO=$&tstop
+meas tran VR1_min MIN VR1 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo " * Frequency"
+echo ""
+
+*TD=35ms
+*meas tran T_saw TRIG v(Sawtooth) VAL=4 RISE=1 TD=35ms TARG v(Sawtooth) VAL=4 RISE=2 
+meas tran T_saw TRIG v(Sawtooth) VAL=4 RISE=1 TD=$&tstart TARG v(Sawtooth) VAL=4 RISE=2
+let F_saw = 1/T_saw
+print F_saw
+
+echo ""
+echo " * Amplitude"
+echo ""
+
+meas tran Saw_min MIN v(Sawtooth) FROM=$&tstart TO=$&tstop
+meas tran Saw_max MAX v(Sawtooth) FROM=$&tstart TO=$&tstop
+let Saw_pp = Saw_max - Saw_min
+print Saw_pp
+
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Comparator"
+echo ""
+echo "Voltage conversion between sawtooth signal and base of Q101"
+echo ""
+echo " * Current through the new 10 kΩ series resistor:"
+echo ""
+
+let IQ101_IN = (v(Sawtooth) - v("Net-_Q101-B_")) / 10k
+meas tran IQ101_IN_avg AVG IQ101_IN FROM=$&tstart TO=$&tstop
+meas tran IQ101_IN_min MIN IQ101_IN FROM=$&tstart TO=$&tstop
+meas tran IQ101_IN_max MAX IQ101_IN FROM=$&tstart TO=$&tstop
+
+echo ""
+echo " * Q101 base input: min, max:"
+
+meas tran Q101_min MIN v(Net-_Q101-B_) FROM=$&tstart TO=$&tstop
+meas tran Q101_max MAX v(Net-_Q101-B_) FROM=$&tstart TO=$&tstop
+
+echo ""
+echo " * Q101 base-emitter voltage: min, max:"
+
+let VBE_Q101 = v("Net-_Q101-B_") - v("Net-_Q101-E_")
+meas tran VBE_Q101_min MIN VBE_Q101 FROM=$&tstart TO=$&tstop
+meas tran VBE_Q101_max MAX VBE_Q101 FROM=$&tstart TO=$&tstop
+
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Gate Driver"
+echo ""
+
+hardcopy sim-vout+_gate.svg v(Vout+) v(Gate)
+
+* Gate-source voltage
+let vgs = v("Gate") - v("Net-_D2-A_")
+
+echo "Miller plateau duration: turn-on"
+echo ""
+meas tran t_miller_on TRIG vgs VAL=-3.8 FALL=1 TARG vgs VAL=-4.6 FALL=1 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo "Miller plateau duration: turn-off"
+echo ""
+meas tran t_miller_off TRIG vgs VAL=-4.6 RISE=1 TARG vgs VAL=-3.8 RISE=1 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo "Q202 and Q203 transistor reaction measurements"
+echo ""
+let ic202 = abs(i(V202))
+let ic203 = abs(i(V203))
+
+echo ""
+echo "Signed collector currents for power calculations"
+echo ""
+let ic202_signed = i(V202)
+let ic203_signed = -i(V203)
+
+hardcopy sim-ic202.svg ic202
+hardcopy sim-ic203.svg ic203
+
+*let vbe202 = @q202[vbe]
+*let vbe203 = @q203[vbe]
+
+echo ""
+echo "Q202 and Q203 base-emitter and base-collector voltages"
+echo ""
+
+* Q202 base-emitter and base-collector voltages
+let vbe202 = v("Net-_D204-A_") - v("Net-_D202-K_")
+let vbc202 = v("Net-_D204-A_") - v("Net-_Q202-C_")
+
+* Q203 base-emitter and base-collector voltages
+let vbe203 = v("Net-_D204-A_") - v("Net-_D202-K_")
+let vbc203 = v("Net-_D204-A_") - v("Net-_Q203-C_")
+
+echo ""
+echo "Q202 collector current"
+echo ""
+meas tran q202_ic_min MIN ic202 FROM=$&tstart TO=$&tstop
+meas tran q202_ic_max MAX ic202 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo "Q203 collector current"
+echo ""
+meas tran q203_ic_min MIN ic203 FROM=$&tstart TO=$&tstop
+meas tran q203_ic_max MAX ic203 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo "Duration above 200 mA"
+echo ""
+meas tran q202_above200 TRIG ic202 VAL=200m RISE=1 TARG ic202 VAL=200m FALL=1
+meas tran q203_above200 TRIG ic203 VAL=200m RISE=1 TARG ic203 VAL=200m FALL=1
+
+echo ""
+echo "Q202 base-emitter and base-collector voltages"
+echo ""
+
+*let vbc203 = @q203[vbc]
+*let vbe202 = v("Net-_D204-A_") - v("Net-_D202-K_")
+*let vbc202 = v("Net-_D204-A_") - v("Net-_Q202-C_")
+
+*echo ""
+*echo "Collector-emitter voltages, measured directly from nodes"
+*echo ""
+let vce202 = v("Net-_Q202-C_") - v("Net-_D202-K_")
+let vce203 = v("Net-_Q203-C_") - v("Net-_D202-K_")
+
+echo ""
+echo "Find the first gate turn-off transition after tstart"
+echo ""
+meas tran t_ref_1 WHEN vgs=-4 FALL=1 TD=$&tstart
+
+let fall_plot_from = t_ref_1 - 15u
+let fall_plot_to   = t_ref_1 + 15u
+
+echo ""
+echo "FALL plot window:"
+echo "  From: $&fall_plot_from"
+echo "  To:   $&fall_plot_to"
+
+echo ""
+echo "Find the first gate turn-on transition after tstart"
+echo ""
+meas tran t_ref_2 WHEN vgs=-4 RISE=1 TD=$&tstart
+
+let rise_plot_from = t_ref_2 - 5u
+let rise_plot_to   = t_ref_2 + 30u
+
+echo "RISE plot window:"
+echo "  From: $&rise_plot_from"
+echo "  To:   $&rise_plot_to"
+
+echo ""
+echo "Q202 and Q203 switching plots"
+echo ""
+hardcopy sim-ic202_ic203-17.svg ic202 ic203 xlimit $&fall_plot_from $&fall_plot_to
+hardcopy sim-ic202_ic203-19.svg ic202 ic203 xlimit $&rise_plot_from $&rise_plot_to
+
+hardcopy sim-ic202_ic203_vbe202_vbe203_vgs-fall.svg ic202 ic203 vbe202 vbe203 vgs xlimit $&fall_plot_from $&fall_plot_to
+
+hardcopy sim-ic202_ic203_vbe202_vbe203_vgs-rise.svg ic202 ic203 vbe202 vbe203 vgs xlimit $&rise_plot_from $&rise_plot_to
+
+let ic202_scaled = ic202 * -30
+let ic203_scaled = ic203 * -30
+let igate = @R_VSENSEGATE_290[i]
+let igate_scaled = igate * 30
+
+hardcopy sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-17.svg igate_scaled ic202_scaled ic203_scaled vbe202 vbe203 vgs xlimit 17.633ms 17.673ms
+
+hardcopy sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-19.svg igate_scaled ic202_scaled ic203_scaled vbe202 vbe203 vgs xlimit 19.098ms 19.138ms
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Baker clamp investigation"
+echo ""
+echo " * Plot around the Q202 current pulse"
+echo ""
+hardcopy sim-q202-vbe-vbc.svg vbe202 vbc202 xlimit $&rise_plot_from $&rise_plot_to
+
+let zoom_from = t_ref_1 - 500n
+let zoom_to   = t_ref_1 + 700n
+hardcopy sim-vbc202_1_Baker_clamp_zoom.svg vbc202 xlimit $&zoom_from $&zoom_to
+
+let zoom_from = t_ref_2 - 500n
+let zoom_to   = t_ref_2 + 700n
+hardcopy sim-vbc202_2_Baker_clamp_zoom.svg vbc202 xlimit $&zoom_from $&zoom_to
+
+let id204 = i(V204)
+hardcopy sim-id204_Baker_clamp_zoom.svg id204 xlimit $&zoom_from $&zoom_to
+
+
+echo ""
+echo " * Transistor instantaneous power"
+echo ""
+*let p202 = vce202 * ic202
+*let p203 = vce203 * ic203
+let p202 = vce202 * ic202_signed
+let p203 = vce203 * ic203_signed
+
+echo ""
+echo " * Power during switching"
+echo ""
+hardcopy sim-power-switching-fall.svg p202 p203 xlimit $&fall_plot_from $&fall_plot_to
+hardcopy sim-power-switching-rise.svg p202 p203 xlimit $&rise_plot_from $&rise_plot_to
+
+echo ""
+echo " * Q202 and Q203: energy and peak power during FALL event"
+echo ""
+meas tran p202_fall_max MAX p202 FROM=$&fall_plot_from TO=$&fall_plot_to
+meas tran e202_fall INTEG p202 FROM=$&fall_plot_from TO=$&fall_plot_to
+meas tran p203_fall_max MAX p203 FROM=$&fall_plot_from TO=$&fall_plot_to
+meas tran e203_fall INTEG p203 FROM=$&fall_plot_from TO=$&fall_plot_to
+
+echo ""
+echo " * Q202 and Q203: energy and peak power during RISE event"
+echo ""
+meas tran p202_rise_max MAX p202 FROM=$&rise_plot_from TO=$&rise_plot_to
+meas tran e202_rise INTEG p202 FROM=$&rise_plot_from TO=$&rise_plot_to
+meas tran p203_rise_max MAX p203 FROM=$&rise_plot_from TO=$&rise_plot_to
+meas tran e203_rise INTEG p203 FROM=$&rise_plot_from TO=$&rise_plot_to
+
+echo ""
+echo " * Total transistor energy and average power"
+echo ""
+meas tran e202_total INTEG p202 FROM=$&tstart TO=$&tstop
+meas tran e203_total INTEG p203 FROM=$&tstart TO=$&tstop
+
+let duration = $&tstop - $&tstart
+let p202_avg = e202_total / duration
+let p203_avg = e203_total / duration
+
+print p202_avg p203_avg
+
+
+echo ""
+echo " * Q202: current pulse boundaries at 200 mA"
+echo ""
+*meas tran q202_200_rise WHEN ic202=200m RISE=1
+*meas tran q202_200_fall WHEN ic202=200m FALL=1
+meas tran q202_200_rise WHEN ic202=200m RISE=1 TD=$&tstart
+meas tran q202_200_fall WHEN ic202=200m FALL=1 TD=$&tstart
+
+let q202_pulse_start = q202_200_rise
+let q202_pulse_end = q202_200_fall
+print q202_pulse_start q202_pulse_end
+
+echo ""
+echo " * Q202: energy and peak power during the pulse"
+echo ""
+*meas tran e202 INTEG p202 FROM=$&q202_200_rise TO=$&q202_200_fall
+*meas tran p202_max MAX p202 FROM=$&q202_200_rise TO=$&q202_200_fall
+meas tran e202 INTEG p202 FROM=q202_pulse_start TO=q202_pulse_end
+meas tran p202_max MAX p202 FROM=q202_pulse_start TO=q202_pulse_end
+
+echo ""
+echo " * Q203: current pulse boundaries at 200 mA"
+echo ""
+meas tran q203_200_rise WHEN ic203=200m RISE=1
+meas tran q203_200_fall WHEN ic203=200m FALL=1
+
+echo ""
+echo " * Q203: energy and peak power during the pulse"
+echo ""
+meas tran e203 INTEG p203 FROM=q203_200_rise TO=q203_200_fall
+meas tran p203_max MAX p203 FROM=q203_200_rise TO=q203_200_fall
+
+hardcopy sim-switching-fall.svg p202 p203 ic202 ic203 xlimit $&fall_plot_from $&fall_plot_to
+hardcopy sim-switching-rise.svg p202 p203 ic202 ic203 xlimit $&rise_plot_from $&rise_plot_to
+
+hardcopy sim-vbe202_vbe203-39.svg vbe202 vbe203
+hardcopy sim-vbc202_vbc203-39.svg vbc202 vbc203
+
+meas tran vbc203_min MIN vbc203 FROM=$&tstart TO=$&tstop
+meas tran vbc203_max MAX vbc203 FROM=$&tstart TO=$&tstop
+
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Power Output Stage"
+echo ""
+
+echo ""
+echo " * Absolute drain-source voltage"
+echo ""
+let vds = abs(v("Net-_D301-K_","Net-_D2-A_"))
+
+echo ""
+echo " * Vds switching times (90%-10% and 10%-90%)"
+echo "   Turn-on: Vds falls from 90% to 10%"
+echo ""
+meas tran ton TRIG vds VAL=10.8 FALL=1 TARG vds VAL=1.2 FALL=1 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo " * Turn-off: Vds rises from 10% to 90%"
+echo ""
+meas tran toff TRIG vds VAL=1.2 RISE=1 TARG vds VAL=10.8 RISE=1 FROM=$&tstart TO=$&tstop
+
+echo ""
+echo " * Buck converter output voltage"
+echo ""
+meas tran Buck_Out_avg AVG v(Buck_Out) FROM=$&tstart TO=$&tstop
+meas tran Buck_Out_final FIND v(Buck_Out) AT=$&tstop
+
+echo ""
+echo " * Gate signal relative to switching node"
+echo ""
+hardcopy sim-gate_net_d2-a.svg v(Gate,Net-_D2-A_)
+
+echo ""
+echo " * Vce plots for driver transistor interaction with power stage"
+echo ""
+hardcopy sim-vce202_vce203-39.svg vce202 vce203
+
+hardcopy sim-vce-switching-fall.svg vce202 vce203 xlimit $&fall_plot_from $&fall_plot_to
+hardcopy sim-vce-switching-rise.svg vce202 vce203 xlimit $&rise_plot_from $&rise_plot_to
+
+* Previous measurement: TO=40ms
+meas tran Vin_test_avg AVG v(Vin-) FROM=$&tstart TO=$&tstop
+
+
+echo ""
+echo "-----------------------------------------"
+echo ""
+echo "Load"
+echo ""
+
+* LOAD
+* Since R_load901 is connected between Buck_Out and 0:
+* Command to show load change, but it does not perform it:
+*let r_now = 8 + 8 * 0.5 * (tanh((time - 15m)/50u) - tanh((time - 20m)/50u))
+let r_now = 8
+
+let Iout = v(Buck_Out) / r_now
+let Pout = v(Buck_Out) * Iout
+
+meas tran Iout_avg AVG Iout FROM=$&tstart TO=$&tstop
+meas tran Pout_avg AVG Pout FROM=$&tstart TO=$&tstop
+
+hardcopy sim-Buck_Out.svg v(Buck_Out) Iout r_now
+
+.endc
+
+.end

@@ -1,0 +1,109 @@
+.title Sawtooth Generator 555, 5 mA
+.include "models/TLC555_6.LIB"
+.include "models/standard.lib"
+.model __D3 D
+.model __D2 D
+.model __D1 D
+
+R1 Net-_D2-A_ Net-_Q1-E_ 180
+XU1 Net-_Q1-C_ Net-_D1-A_ Net-_Q1-C_ Net-_D2-A_ Square_Wave Net-_Q1-C_ Net-_D2-A_ GND TLC555_6
+D3 Net-_D2-K_ Net-_D3-K_ __D3
+D2 Net-_D2-A_ Net-_D2-K_ __D2
+V1 Net-_D2-A_ GND DC 12 
+C2 Net-_Q1-C_ GND 18n
+R2 Net-_D3-K_ GND 2.2k
+Q1 Net-_Q1-C_ Net-_D3-K_ Net-_Q1-E_ 2N3906
+D1 Net-_D1-A_ Square_Wave __D1
+C1 Net-_D2-A_ GND 0.1u
+R3 Net-_Q1-C_ Sawtooth 10k
+.end
+
+
+.control
+
+set noaskquit
+
+echo ""
+echo "-----------------------------------------"
+echo "555 Sawtooth Generator - Simulation"
+echo ""
+
+* -----------------------------------------
+* 1. Operating Point
+* -----------------------------------------
+
+echo "1. Operating Point"
+echo ""
+
+op
+
+print v(Square_Wave)
+print v(Sawtooth)
+print v(Net-_Q1-C_)
+print v(Net-_D3-K_)
+
+* -----------------------------------------
+* 2. Transient Analysis
+* -----------------------------------------
+
+echo ""
+echo "2. Transient Analysis"
+echo ""
+
+tran 0.2us 300us
+
+* -----------------------------------------
+* 3. Measurements
+* -----------------------------------------
+
+echo ""
+echo "3. Signal Measurements"
+echo ""
+
+meas tran period_s TRIG v(Sawtooth) VAL=4 RISE=2 TARG v(Sawtooth) VAL=4 RISE=3
+
+let frequency = 1/period_s
+
+meas tran saw_min MIN v(Sawtooth) FROM=50us TO=300us
+meas tran saw_max MAX v(Sawtooth) FROM=50us TO=300us
+meas tran saw_avg AVG v(Sawtooth) FROM=50us TO=300us
+
+let saw_pp = saw_max-saw_min
+
+meas tran square_min MIN v(Square_Wave) FROM=50us TO=300us
+meas tran square_max MAX v(Square_Wave) FROM=50us TO=300us
+
+print period_s
+print frequency
+print saw_min
+print saw_max
+print saw_pp
+print saw_avg
+print square_min
+print square_max
+
+* -----------------------------------------
+* 4. SVG Graph Export
+* -----------------------------------------
+
+echo ""
+echo "4. Exporting SVG Graphs"
+echo ""
+
+set hcopydevtype = svg
+
+hardcopy input-signals.svg v(Square_Wave) v(Sawtooth) title "555 Sawtooth Generator - Signals" xlabel "Time (s)" ylabel "Voltage (V)"
+
+hardcopy sawtooth-detail.svg v(Sawtooth) title "555 Sawtooth Generator - Ramp Signal" xlabel "Time (s)" ylabel "Voltage (V)"
+
+echo "SVG graphs generated."
+
+echo ""
+echo "-----------------------------------------"
+echo "Simulation completed"
+echo "-----------------------------------------"
+
+.endc
+
+
+.end

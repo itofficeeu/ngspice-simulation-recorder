@@ -1,0 +1,122 @@
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+  width="100%" height="100%" viewBox="0 0 1024 768"
+  style="fill: none; font-family: Helvetica;
+ font: Helvetica;
+">
+
+<!-- Creator: NGspice -->
+
+<rect x="0" y="0" width="1024" height="768" fill="black" stroke="none"/>
+<text stroke="none" fill="white" font-size="16" x="358" y="752">
+"Time (s)"
+</text>
+<text transform="rotate(-90, 20, 449)"  stroke="none" fill="white" font-size="16" x="20" y="449">
+"Voltage (V)"
+</text>
+<text stroke="none" fill="white" font-size="16" x="10" y="16">
+tran1: "Differential Amplifier - Input Signals"
+</text>
+<path stroke="white" d="M75 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="60" y="728">
+0.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M187 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="167" y="728">
+20.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M299 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="279" y="728">
+40.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M411 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="391" y="728">
+60.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M523 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="503" y="728">
+80.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M635 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="610" y="728">
+100.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M747 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="722" y="728">
+120.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M859 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="834" y="728">
+140.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M971 704l0 -639"/>
+<text stroke="none" fill="white" font-size="16" x="946" y="728">
+160.0
+</text>
+<text stroke="none" fill="white" font-size="16" x="614" y="752">
+us
+</text>
+<path stroke="white" d="M75 704l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="712">
+0.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 633l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="641">
+1.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 562l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="570">
+2.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 491l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="499">
+3.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 420l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="428">
+4.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 349l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="357">
+5.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 278l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="286">
+6.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 207l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="215">
+7.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 136l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="144">
+8.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M75 65l896 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="73">
+9.0
+</text>
+<text stroke="none" fill="white" font-size="16" x="10" y="32">
+V
+</text>
+<path stroke="red" d="M448 23l44 0"/>
+<text stroke="none" fill="white" font-size="16" x="502" y="32">
+v(vin+)
+</text>
+<path stroke="red" d="M75 704l0 -1 1 -1 1 -2 2 -3 3 -8 6 -12 5 -11 12 -24 3 -8 4 -7 4 -9 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 12 -24 5 -11 6 -12 5 -12 6 -11 10 -22 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 12 -24 5 -11 6 -12 5 -12 6 -11"/>
+<path stroke="red" d="M272 294l6 -12 5 -12 6 -11 5 -12 6 -12 4 -9 5 -9 4 -8 4 -9 5 -11 6 -12 5 -11 12 -24 5 -11 4 -9M354 180l0 -58M354 180l1 116M355 704l0 -408M355 703l1 0 0 -2 1 0 0 -2 2 -4 2 -3 2 -5 4 -9 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12"/>
+<path stroke="red" d="M401 608l5 -11 12 -24 5 -11 6 -12 5 -12 6 -11 6 -12 5 -12 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 12 -24 5 -11 6 -12 5 -12 6 -11 6 -12 5 -12 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 6 -12 4 -9 5 -9 5 -10 5 -12 6 -11 5 -12"/>
+<path stroke="red" d="M610 172l6 -12 5 -11 12 -24 1 -3M634 180l0 -58M634 180l1 116M635 704l0 -408M635 703l1 0 0 -2 1 0 0 -2 2 -4 2 -3 2 -4 4 -9 6 -12 5 -11 6 -12 8 -18 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 12 -24 5 -11 6 -12 5 -12 6 -11 6 -12"/>
+<path stroke="red" d="M751 463l5 -12 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12 5 -11 12 -24 5 -11 6 -12 5 -12 6 -11 6 -12 5 -12 6 -11 5 -12 6 -12 5 -9 8 -18 5 -9 5 -12 6 -11 5 -12 6 -12 6 -11 5 -12 6 -12M914 151l0 -29M914 151l1 58M915 704l0 -495"/>
+<path stroke="blue" d="M75 23l44 0"/>
+<text stroke="none" fill="white" font-size="16" x="129" y="32">
+v(vin-)
+</text>
+<path stroke="blue" d="M75 645l18 0 6 -1 6 -8 3 -8 4 -7 4 -9 6 -11 5 -11 6 -11 6 -12 5 -11 6 -12 5 -11 6 -12 6 -11 5 -12 6 -11 5 -11 6 -11 5 -11 11 -22 5 -11 6 -12 6 -11 5 -11 6 -12 5 -11 6 -11 6 -12 5 -11 6 -12 5 -11 12 -22 5 -12 6 -11 5 2 6 2"/>
+<path stroke="blue" d="M300 266l4 -2 5 1 4 -1 4 1 5 -1 6 1 5 -1 6 1 6 -1 5 1 4 -1M354 286l0 -22M354 286l1 32 0 -65M355 267l1 1M356 644l0 -376M356 644l1 1 16 0 5 -1 6 -7 6 -12 5 -11 6 -11 5 -11 6 -12 6 -11 5 -12 6 -11 5 -11 6 -12 6 -11 5 -12 6 -11"/>
+<path stroke="blue" d="M457 489l5 -12 12 -22 5 -11 6 -12 5 -11 6 -12 6 -11 5 -12 6 -11 5 -11 6 -11 6 -12 5 -11 6 -12 5 -11 6 -11 6 -12 5 -11 6 -11 5 2 6 1 4 -1 5 1 5 -1 5 1 6 -1 5 1 6 -1 5 1 6 -1 6 1 1 -1M634 286l0 -22M634 286l1 32 0 -65M635 267l1 2"/>
+<path stroke="blue" d="M636 644l0 -375M636 644l1 0M637 645l0 -1M637 645l16 0 5 -1 6 -7 4 -9 4 -8 6 -11 5 -11 6 -12 6 -11 5 -11 6 -12 5 -11 6 -12 6 -11 5 -12 6 -11 5 -12 12 -22 5 -11 6 -12 5 -11 6 -12 6 -11 5 -12 6 -10 5 -12 6 -11 6 -12 5 -11"/>
+<path stroke="blue" d="M812 336l6 -12 5 -11 6 -12 6 -10 5 -12 6 -11 5 -9 6 11 5 -10 4 9 4 -8 5 7 5 -7 6 7 5 -6 6 6 6 -6 5 5 6 -5M914 279l0 -17M914 279l1 21M915 334l0 -88"/>
+</svg>

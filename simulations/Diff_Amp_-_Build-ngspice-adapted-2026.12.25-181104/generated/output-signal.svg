@@ -1,0 +1,104 @@
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1"
+  width="100%" height="100%" viewBox="0 0 1024 768"
+  style="fill: none; font-family: Helvetica;
+ font: Helvetica;
+">
+
+<!-- Creator: NGspice -->
+
+<rect x="0" y="0" width="1024" height="768" fill="black" stroke="none"/>
+<text stroke="none" fill="white" font-size="16" x="358" y="752">
+"Time (s)"
+</text>
+<text transform="rotate(-90, 20, 449)"  stroke="none" fill="white" font-size="16" x="20" y="449">
+"Voltage (V)"
+</text>
+<text stroke="none" fill="white" font-size="16" x="10" y="16">
+tran1: "Differential Amplifier - Output Signal"
+</text>
+<path stroke="white" d="M85 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="70" y="728">
+0.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M194 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="174" y="728">
+20.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M303 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="283" y="728">
+40.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M412 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="392" y="728">
+60.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M521 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="501" y="728">
+80.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M630 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="605" y="728">
+100.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M739 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="714" y="728">
+120.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M848 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="823" y="728">
+140.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M957 704l0 -637"/>
+<text stroke="none" fill="white" font-size="16" x="932" y="728">
+160.0
+</text>
+<text stroke="none" fill="white" font-size="16" x="614" y="752">
+us
+</text>
+<path stroke="white" d="M85 704l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="53" y="712">
+0.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 613l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="53" y="621">
+2.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 522l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="53" y="530">
+4.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 431l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="53" y="439">
+6.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 340l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="53" y="348">
+8.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 249l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="257">
+10.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 158l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="166">
+12.0
+</text>
+<path stroke="white" stroke-dasharray="1,2" d="M85 67l872 0"/>
+<text stroke="none" fill="white" font-size="16" x="43" y="75">
+14.0
+</text>
+<text stroke="none" fill="white" font-size="16" x="10" y="32">
+V
+</text>
+<path stroke="red" d="M436 23l43 0"/>
+<text stroke="none" fill="white" font-size="16" x="489" y="32">
+v(vout+)
+</text>
+<path stroke="red" d="M85 698l18 0 5 -1 6 -5 4 -5 3 -4 4 -6 5 -7 6 -8 5 -7 6 -8 5 -7 6 -7 5 -8 6 -7 5 -7 6 -8 5 -7 5 -8 6 -7 5 -7 5 -6 5 -8 6 -7 5 -8 6 -7 5 -8 6 -7 5 -7 5 -8 6 -7 5 -8 6 -7 5 -8 6 -8 5 -7 6 -9 5 -69 5 -227 59 0M357 161l0 -3M357 161l1 0"/>
+<path stroke="red" d="M358 686l0 -525M358 686l1 8M359 697l0 -3M359 697l1 1 20 0 6 -5 5 -8 6 -7 5 -7 6 -8 10 -14 6 -8 5 -7 6 -7 5 -8 6 -7 5 -8 6 -7 5 -8 6 -7 5 -7 5 -8 6 -7 5 -7 6 -8 5 -7 6 -8 5 -7 6 -8 5 -7 5 -8 6 -7 5 -8 6 -7 5 -8 6 -7 5 -9"/>
+<path stroke="red" d="M560 454l6 -82 5 -214 59 0M630 163l0 -5M630 163l1 3M631 697l0 -531M631 697l1 0M632 698l0 -1M632 698l21 0 5 -5 4 -6 4 -5 6 -7 5 -8 6 -7 5 -7 6 -8 10 -14 6 -8 5 -7 6 -8 5 -7 6 -8 5 -7 6 -7 5 -8 5 -7 6 -7 5 -8 6 -7 5 -8 6 -7"/>
+<path stroke="red" d="M781 527l5 -8 6 -7 5 -8 6 -7 5 -8 5 -7 6 -8 5 -7 6 -8 5 -9 6 -291 5 -1 56 0M902 161l0 -3"/>
+</svg>

@@ -1,0 +1,437 @@
+Script started on 2026-12-25 17:35:21+01:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="151" LINES="43"]
+
+Note: Compatibility modes selected: ps
+
+
+Circuit: Buck Converter Complete - Sawtooth, 5 mA, 10k-Q101_b, Gate Driver Change
+
+Option cshunt: 71 capacitors added with 1e-12 F each
+Warning: Model issue on line 115 :
+  .model xu1.xmn17:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+
+Warning: Model issue on line 115 :
+  .model xu1.xmn16:tlc55x_nmosd_hv nmos level=3 l=10u w=100u kp=    6.0000 ...
+unrecognized parameter (lambda) - ignored
+
+Warning: Model issue on line 201 :
+  .model xu1.xmp16:tlc55x_pmosd_hv pmos level=3 l=10u w=100u kp=    3.0000 ...
+unrecognized parameter (lambda) - ignored
+
+
+---------------------------------------------------------------------------
+Buck Converter Complete - Sawtooth, 5 mA, 10k to Q101_b, Gate Driver Change
+---------------------------------------------------------------------------
+
+Simulation Timestamp: 2026.12.25-17:35:21
+
+tstart = 0.0169
+tstop = 0.02
+
+Reducing trtol to 1 for xspice 'A' devices
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Note: Starting dynamic gmin stepping
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sawtooth                               2.15682
+net-_d3-k_                             10.6086
+net-_q1-e_                             11.2977
+net-_d2-a_                                  12
+net-_d2-k_                             11.3043
+net-_q101-b_                           2.14319
+net-_q101-e_                           2.93069
+net-_q703-b_                          0.668912
+net-_r701-pad2_                        6.67439
+vout+                                  3.04753
+net-_q605-b_                           11.3507
+net-_q101-c_                           11.9942
+vin-                                       3.6
+net-_d1-a_                             7.99993
+net-_d1-k_                                  12
+xu1.resi                                    12
+xu1.trgi                               2.15639
+xu1.thri                               2.15634
+xu1.conti                              7.99993
+xu1.qff                                      1
+xu1.gout                           1.46618e-06
+xu1.trgo                               4.65297
+xu1.xmn3.10                               0.14
+xu1.23                                0.169926
+xu1.thrs                               7.40338
+xu1.xmn5.10                               0.14
+xu1.25                                0.151077
+xu1.reso                           0.000241045
+xu1.15                               0.0395361
+xu1.xmp9.10                              11.15
+xu1.xmp6.10                              11.15
+xu1.trgs                                4.6536
+xu1.xmp5.10                              11.15
+xu1.thro                               11.9952
+xu1.xmp1.10                              11.86
+xu1.29                                 11.8124
+xu1.xib.gb_int1                     3.9529e-08
+xu1.xrsff.xu1.out_vmeas_0                    0
+xu1.xrsff.xu1.eout_int1                      0
+xu1.30                                       0
+xu1.xrsff.xu2.out_vmeas_2                    1
+xu1.xrsff.xu2.eout_int1                      1
+xu1.xrsff.xu2.1                      0.0896861
+xu1.xrsff.xu2.e1_int1                0.0896861
+xu1.trgc                               3.99996
+xu1.32                                 1.99998
+xu1.33                                 5.99994
+xu1.34                                 9.99996
+net-_q203-c_                                 0
+net-_d204-a_                           11.8879
+net-_d202-k_                           11.5894
+net-_q202-c_                                12
+net-_d203-k_                           11.5894
+gate                                   11.5894
+net-_d202-a_                           11.5894
+xd203.3                               -1.01062
+xq301.9                              -0.326967
+xq301.7                                11.5891
+xq301.8                                     12
+net-_d301-k_                         -0.326967
+xq301.5                               -11.9161
+xq301.4                                      0
+xq301.10                              -11.9161
+xq301.11                              -11.9161
+xq301.6                               -11.9161
+buck_out                               6.13359
+net-_q205-b_                           11.2515
+net-_r301-pad2_                        3.16164
+net-_r302-pad2_                        1.58082
+net-_q205-c_                           11.8879
+net-_d204-k_                                12
+b.xu1.xrsff.xu2.be1#branch         4.23516e-22
+b.xu1.xrsff.xu2.beout#branch                 0
+v.xu1.xrsff.xu2.v_eout#branch           -2e-12
+b.xu1.xrsff.xu1.beout#branch                 0
+v.xu1.xrsff.xu1.v_eout#branch                0
+b.xu1.xib.bgb#branch                         0
+v.xq301.vfi1#branch                2.60508e-08
+v.xq301.vfi2#branch               -9.30823e-06
+v.xu1.xmp1.v1#branch               6.26357e-07
+v.xu1.xmn5.v1#branch               7.76784e-08
+v.xu1.xmn3.v1#branch               1.00987e-06
+l301#branch                           0.676138
+e.xq301.ev16#branch                9.41434e-06
+e.xu1.xrsff.xu2.e1#branch          4.23516e-22
+e.xu1.xrsff.xu2.eout#branch             -2e-12
+e.xu1.xrsff.xu1.eout#branch                  0
+v204#branch                        1.12199e-11
+v2#branch                         -2.06498e-05
+v.xd203.vz#branch                  2.59529e-08
+v203#branch                        1.19481e-09
+v202#branch                        3.09169e-09
+v.xu1.xmp5.v1#branch                6.5064e-10
+v.xu1.xmp6.v1#branch               1.10089e-09
+v.xu1.xmp9.v1#branch               1.11598e-09
+v1#branch                           -0.0372712
+
+ Reference value :  1.69001e-02 Reference value :  1.70096e-02 Reference value :  1.71203e-02 Reference value :  1.72387e-02 Reference value :  1.73490e-02 Reference value :  1.74688e-02 Reference value :  1.75679e-02 Reference value :  1.76833e-02 Reference value :  1.77972e-02 Reference value :  1.79272e-02 Reference value :  1.80400e-02 Reference value :  1.81596e-02 Reference value :  1.82759e-02 Reference value :  1.83907e-02 Reference value :  1.85071e-02 Reference value :  1.86267e-02 Reference value :  1.87576e-02 Reference value :  1.88741e-02 Reference value :  1.89887e-02 Reference value :  1.91094e-02 Reference value :  1.92243e-02 Reference value :  1.93553e-02 Reference value :  1.94714e-02 Reference value :  1.95864e-02 Reference value :  1.97020e-02 Reference value :  1.98216e-02 Reference value :  1.99339e-02
+No. of Data Rows : 50058
+
+---------------------------------------------------------------------------
+Buck Converter Complete - Sawtooth, 5 mA, 10k to Q101_b, Gate Driver Change
+---------------------------------------------------------------------------
+
+Simulation Timestamp: 2026.12.25-17:36:03
+
+tstart = 0.0169
+tstop = 0.02
+
+=========================================
+
+SIMULATION GOALS AND CHANGE LOG
+
+ * Reducing R201 and R202 to zero Ohm.
+   -> Didn't disturb the simulation noticeably. Left at 0 Ohm until further.
+   (Originally: R201 = 22 and R202 = 10)
+
+ * Seeing if reducing R208 from 1k to 100 Ohm makes the switching faster
+   = SUCCESS ! -> Next experiment:
+
+ * Seeing if reducing R214 from 1.5k to 470 Ohm
+   makes the switching on/off more equal in duration.
+   R214 = 470 Ohm - Successful, at first. - Check short current rush 300 mA on base
+
+ * Short current rush 300 mA on base
+   -> Result: Various measurements did not reveal poteential danger.
+
+ * Baker clamp on q202(NPN) - from base to collector(Vcc)
+   -> Result: Does not improve anything in the simulation = Cancelled.
+
+Current Test:
+ * None
+
+-----------------------------------------
+
+Parameters Log for the Current Simulation
+Vin- DC = 3.6 V
+
+=========================================
+
+MEASUREMENTS AND PLOTS
+
+
+-----------------------------------------
+
+Sawtooth generator
+- Frequency, amplitude and capacitor charging current.
+
+ * Sawtooth charging current through R1
+
+ir1_avg             =  3.899909e-03 from=  1.690000e-02 to=  2.000000e-02
+ir1_max             =  3.914074e-03 at=  1.935531e-02
+ir1_min             =  3.893618e-03 at=  1.972314e-02
+vr1_avg             =  7.019836e-01 from=  1.690000e-02 to=  2.000000e-02
+vr1_max             =  7.045332e-01 at=  1.935531e-02
+vr1_min             =  7.008512e-01 at=  1.972314e-02
+
+ * Frequency
+
+t_saw               =  4.604996e-05 targ=  1.698791e-02 trig=  1.694186e-02
+f_saw = 2.171555e+04
+
+ * Amplitude
+
+saw_min             =  1.755070e-02 at=  1.761388e-02
+saw_max             =  8.180426e+00 at=  1.972314e-02
+saw_pp = 8.162875e+00
+
+-----------------------------------------
+
+Comparator
+
+Voltage conversion between sawtooth signal and base of Q101
+
+ * Current through the new 10 kΩ series resistor:
+
+iq101_in_avg        =  9.374313e-05 from=  1.690000e-02 to=  2.000000e-02
+iq101_in_min        =  -2.762025e-04 at=  1.783746e-02
+iq101_in_max        =  2.861186e-04 at=  1.972314e-02
+
+ * Q101 base input: min, max:
+q101_min            =  2.288593e-02 at=  1.954625e-02
+q101_max            =  5.319240e+00 at=  1.972314e-02
+
+ * Q101 base-emitter voltage: min, max:
+vbe_q101_min        =  -2.907767e+00 at=  1.894858e-02
+vbe_q101_max        =  6.760946e-01 at=  1.972314e-02
+
+-----------------------------------------
+
+Gate Driver
+
+
+The file "sim-vout+_gate.svg" has the Scalable Vector Graphics format.
+Miller plateau duration: turn-on
+
+t_miller_on         =  3.219941e-08 targ=  1.694072e-02 trig=  1.694068e-02
+
+Miller plateau duration: turn-off
+
+t_miller_off        =  2.332823e-08 targ=  1.691741e-02 trig=  1.691739e-02
+
+Q202 and Q203 transistor reaction measurements
+
+
+Signed collector currents for power calculations
+
+
+The file "sim-ic202.svg" has the Scalable Vector Graphics format.
+
+The file "sim-ic203.svg" has the Scalable Vector Graphics format.
+
+Q202 and Q203 base-emitter and base-collector voltages
+
+
+Q202 collector current
+
+q202_ic_min         =  7.782219e-12 at=  1.735588e-02
+q202_ic_max         =  3.078712e-01 at=  1.774612e-02
+
+Q203 collector current
+
+q203_ic_min         =  1.206897e-11 at=  1.753814e-02
+q203_ic_max         =  3.068919e-01 at=  1.859814e-02
+
+Duration above 200 mA
+
+q202_above200       =  8.378065e-08 targ=  1.691754e-02 trig=  1.691746e-02
+q203_above200       =  1.031293e-07 targ=  1.694088e-02 trig=  1.694078e-02
+
+Q202 base-emitter and base-collector voltages
+
+
+Find the first gate turn-off transition after tstart
+
+t_ref_1             =  1.694069e-02
+
+FALL plot window:
+  From: 0.0169257
+  To:   0.0169557
+
+Find the first gate turn-on transition after tstart
+
+t_ref_2             =  1.691740e-02
+RISE plot window:
+  From: 0.0169124
+  To:   0.0169474
+
+Q202 and Q203 switching plots
+
+
+The file "sim-ic202_ic203-17.svg" has the Scalable Vector Graphics format.
+
+The file "sim-ic202_ic203-19.svg" has the Scalable Vector Graphics format.
+
+The file "sim-ic202_ic203_vbe202_vbe203_vgs-fall.svg" has the Scalable Vector Graphics format.
+
+The file "sim-ic202_ic203_vbe202_vbe203_vgs-rise.svg" has the Scalable Vector Graphics format.
+
+The file "sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-17.svg" has the Scalable Vector Graphics format.
+
+The file "sim-igate_scaled_ic202_scaled_ic203_scaled_vbe202_vbe203_vgs-19.svg" has the Scalable Vector Graphics format.
+
+-----------------------------------------
+
+Baker clamp investigation
+
+ * Plot around the Q202 current pulse
+
+
+The file "sim-q202-vbe-vbc.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vbc202_1_baker_clamp_zoom.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vbc202_2_baker_clamp_zoom.svg" has the Scalable Vector Graphics format.
+
+The file "sim-id204_baker_clamp_zoom.svg" has the Scalable Vector Graphics format.
+
+ * Transistor instantaneous power
+
+
+ * Power during switching
+
+
+The file "sim-power-switching-fall.svg" has the Scalable Vector Graphics format.
+
+The file "sim-power-switching-rise.svg" has the Scalable Vector Graphics format.
+
+ * Q202 and Q203: energy and peak power during FALL event
+
+p202_fall_max       =  5.580158e-04 at=  1.694084e-02
+e202_fall           =  1.08427e-10 from=  1.69257e-02 to=  1.69557e-02
+p203_fall_max       =  1.710090e+00 at=  1.694083e-02
+e203_fall           =  3.28673e-07 from=  1.69257e-02 to=  1.69557e-02
+
+ * Q202 and Q203: energy and peak power during RISE event
+
+p202_rise_max       =  1.498597e+00 at=  1.691728e-02
+e202_rise           =  2.91065e-07 from=  1.69124e-02 to=  1.69474e-02
+p203_rise_max       =  1.710090e+00 at=  1.694083e-02
+e203_rise           =  3.26180e-07 from=  1.69124e-02 to=  1.69474e-02
+
+ * Total transistor energy and average power
+
+e202_total          =  1.95003e-05 from=  1.69001e-02 to=  2.00000e-02
+e203_total          =  2.24263e-05 from=  1.69001e-02 to=  2.00000e-02
+p202_avg = 6.290413e-03
+p203_avg = 7.234287e-03
+
+ * Q202: current pulse boundaries at 200 mA
+
+q202_200_rise       =  1.691746e-02
+q202_200_fall       =  1.691754e-02
+q202_pulse_start = 1.691746e-02
+q202_pulse_end = 1.691754e-02
+
+ * Q202: energy and peak power during the pulse
+
+e202                =  4.49214e-08 from=  1.69175e-02 to=  1.69175e-02
+p202_max            =  6.342320e-01 at=  1.691750e-02
+
+ * Q203: current pulse boundaries at 200 mA
+
+q203_200_rise       =  1.694078e-02
+q203_200_fall       =  1.694088e-02
+
+ * Q203: energy and peak power during the pulse
+
+e203                =  1.40402e-07 from=  1.69408e-02 to=  1.69409e-02
+p203_max            =  1.710090e+00 at=  1.694083e-02
+
+The file "sim-switching-fall.svg" has the Scalable Vector Graphics format.
+
+The file "sim-switching-rise.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vbe202_vbe203-39.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vbc202_vbc203-39.svg" has the Scalable Vector Graphics format.
+vbc203_min          =  -6.001647e-03 at=  1.763178e-02
+vbc203_max          =  1.244176e+01 at=  1.912682e-02
+
+-----------------------------------------
+
+Power Output Stage
+
+
+ * Absolute drain-source voltage
+
+
+ * Vds switching times (90%-10% and 10%-90%)
+   Turn-on: Vds falls from 90% to 10%
+
+ton                 =  9.996939e-08 targ=  1.694082e-02 trig=  1.694072e-02
+
+ * Turn-off: Vds rises from 10% to 90%
+
+toff                =  7.059673e-08 targ=  1.691752e-02 trig=  1.691745e-02
+
+ * Buck converter output voltage
+
+buck_out_avg        =  5.727949e+00 from=  1.690000e-02 to=  2.000000e-02
+buck_out_final      =  5.723925e+00
+
+ * Gate signal relative to switching node
+
+
+The file "sim-gate_net_d2-a.svg" has the Scalable Vector Graphics format.
+
+ * Vce plots for driver transistor interaction with power stage
+
+
+The file "sim-vce202_vce203-39.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vce-switching-fall.svg" has the Scalable Vector Graphics format.
+
+The file "sim-vce-switching-rise.svg" has the Scalable Vector Graphics format.
+vin_test_avg        =  3.600000e+00 from=  1.690000e-02 to=  2.000000e-02
+
+-----------------------------------------
+
+Load
+
+iout_avg            =  7.159936e-01 from=  1.690000e-02 to=  2.000000e-02
+pout_avg            =  4.101178e+00 from=  1.690000e-02 to=  2.000000e-02
+
+The file "sim-buck_out.svg" has the Scalable Vector Graphics format.
+Note: Simulation executed from .control section 
+
+Script done on 2026-12-25 17:36:03+01:00 [COMMAND_EXIT_CODE="0"]

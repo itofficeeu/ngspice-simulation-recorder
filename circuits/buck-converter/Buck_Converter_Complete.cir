@@ -1,0 +1,64 @@
+.title KiCad schematic
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/1N5817.lib"
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/1N5822RL.lib"
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/TLC555_6.LIB"
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/irf9540npbf.lib"
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/standard.lib"
+.include "/home/xox/Desktop/Opgaver_Elektronik_og_LinkedIn/Buck_Converter_Project/buck-converter-project/circuits/buck-converter/models/zener.lib"
+.model __D2 D
+.model __D1 D
+.model __D3 D
+*.tran 0.1us 20ms 16.9ms
+
+.options reltol=0.005 abstol=1e-9 vntol=1e-4 gmin=1e-10 cshunt=1e-12 method=gear
+V2 Vin- 0 DC 3.6 
+R303 Net-_R302-Pad2_ 0 2500
+R302 Net-_R301-Pad2_ Net-_R302-Pad2_ 2500
+R301 Buck_Out Net-_R301-Pad2_ 4.7k
+R_load901 Buck_Out 0 8
+Q202 Net-_Q202-C_ Net-_Q202-B_ Net-_D202-K_ 2n3904
+XQ301 Net-_D301-K_ Gate Net-_D2-A_ irf9540npbf
+C304 Net-_D2-A_ 0 10u
+C305 Net-_D2-A_ 0 470u
+R304 Net-_D2-A_ Gate 10k
+R215 Vout+ Net-_Q205-B_ 33k
+R208 Net-_Q205-C_ Net-_Q202-B_ 100
+R214 Net-_Q205-C_ 0 470
+Q205 Net-_Q205-C_ Net-_Q205-B_ Net-_D2-A_ 2N3906
+C302 Buck_Out 0 100u
+C303 Buck_Out 0 10u
+D301 0 Net-_D301-K_ D1n5822rl
+L301 Net-_D301-K_ Buck_Out 470u
+C301 Buck_Out 0 1000u
+XD203 0 Net-_D203-K_ DI_ZM4744A
+R_VSENSEGATE_290 Net-_D203-K_ Gate 0
+D202 Net-_D202-A_ Net-_D202-K_ D1n5817
+R201 Net-_D202-K_ Net-_D203-K_ 0
+R202 Net-_D202-A_ Net-_D203-K_ 0
+Q203 Net-_Q203-C_ Net-_Q202-B_ Net-_D202-K_ 2N3906
+V203 Net-_Q203-C_ 0 DC 0 
+V202 Net-_D2-A_ Net-_Q202-C_ DC 0 
+R1 Net-_D2-A_ Net-_Q1-E_ 180
+Q605 Net-_Q605-B_ Net-_Q605-B_ Net-_D2-A_ 2N3906
+R601 Net-_Q605-B_ 0 12k
+C901 Net-_D2-A_ 0 0.1u
+V1 Net-_D2-A_ 0 DC 12 
+Q703 Net-_Q703-B_ Net-_Q703-B_ 0 2n3904
+Q704 Net-_Q101-E_ Net-_Q703-B_ 0 2n3904
+R701 Net-_D2-A_ Net-_R701-Pad2_ 4.7k
+R702 Net-_R701-Pad2_ Net-_Q703-B_ 5.3k
+Q102 Vout+ Vin- Net-_Q101-E_ 2n3904
+Q607 Vout+ Net-_Q605-B_ Net-_D2-A_ 2N3906
+Q101 Net-_Q101-C_ Net-_Q101-B_ Net-_Q101-E_ 2n3904
+Q606 Net-_Q101-C_ Net-_Q605-B_ Net-_D2-A_ 2N3906
+R903 Net-_Q101-B_ Sawtooth 10k
+C902 Net-_D2-A_ 0 1u
+Q1 Sawtooth Net-_D3-K_ Net-_Q1-E_ 2N3906
+D2 Net-_D2-A_ Net-_D2-K_ __D2
+R2 Net-_D3-K_ 0 2.2k
+C1 Net-_D2-A_ 0 0.1u
+D1 Net-_D1-A_ Net-_D1-K_ __D1
+D3 Net-_D2-K_ Net-_D3-K_ __D3
+XU1 Sawtooth Net-_D1-A_ Sawtooth Net-_D2-A_ Net-_D1-K_ Sawtooth Net-_D2-A_ 0 TLC555_6
+C2 Sawtooth 0 18n
+.end

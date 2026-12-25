@@ -19,28 +19,14 @@ The control circuit consists of:
 * A discrete transistor-based MOSFET gate driver.
 * A high-side P-channel MOSFET power stage.
 
-
-## Using ngspice Simulation Recorder
-
-This circuit is used as an example project for ngspice Simulation Recorder.
-
-The simulation includes several external SPICE models, interactive measurements and automatically generated SVG plots.
-
-Running the circuit through the recorder creates a timestamped simulation archive containing:
-
-* The exact circuit file and its external models.
-* The ngspice terminal session, including commands entered interactively.
-* Generated plots and data files.
-* Simulation measurements and metadata.
-
-Each simulation run is preserved separately, making it easier to revisit, compare, reproduce and share experiments.
-
-
-## Design Targets
+## Design Objectives
 
 | Parameter | Target |
 |---|---:|
 | Input voltage | 12 V DC |
+| Output voltage | Adjustable, 4–9 V DC |
+| Nominal output voltage | 6 V DC |
+| Maximum output current | 200 mA |
 | Switching frequency | Approximately 21.5 kHz |
 | Topology | Non-synchronous buck converter |
 | Control | Discrete BJT comparator |
@@ -50,7 +36,7 @@ These are design objectives, not verified performance specifications.
 
 ## Circuit Files
 
-* `complete-1.cir` — Main ngspice circuit file.
+* `buck-converter.cir` — Main ngspice circuit file.
 * `models/` — External SPICE models required by the simulation.
 
 ### External Models
@@ -80,28 +66,17 @@ From the root directory, run:
 ./tools/ngspice-record.sh circuits/buck-converter/complete-1.cir 
 ```
 
+From this directory, run:
+
+```bash
+ngspice buck-converter.cir
+```
+
 For batch simulation, use the parameter -b:
 
 ```bash
-./tools/ngspice-record.sh circuits/buck-converter/complete-1.cir -b
+ngspice -b buck-converter.cir
 ```
-
-## Generated Simulation Outputs
-
-The circuit includes several ngspice plot exports in SVG format. These are generated during the simulation and collected automatically by ngspice Simulation Recorder.
-
-The exported plots cover different parts of the circuit:
-
-* `IR1.svg` — Sawtooth generator charging current.
-* `IQ101_IN.svg` — Comparator input transistor current.
-* `Sawtooth_Netq101b.svg` — Sawtooth waveform.
-* `vout+_gate.svg` — Output voltage and gate signal.
-* `gate_net_d2-a.svg` — Gate and switching node signals.
-* `Buck_Out.svg` — Buck converter output voltage.
-
-The recorder copies generated files into the `generated/` directory of the simulation archive.
-
-This provides a convenient way to preserve and share the plots alongside the exact circuit file, SPICE models and recorded terminal session.
 
 ## Status
 

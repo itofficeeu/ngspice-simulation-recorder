@@ -1,0 +1,4 @@
+* Copyright © 2000 Linear Technology Corporation.   All rights reserved.
+
+.model 2n3904 npn(is=6.734f bf=416.4 br=0.737 nc=2 isc=6.734f ikf=66.78m xtf=1.604 vtf=1.7 xtb=1.5 eg=1.11 rc=1 cjc=3.638p mjc=0.3085 vjc=0.75 fc=0.5 cje=4.493p mje=0.2593 vje=0.75 tr=239.5n tf=301.2p itf=0.4 vtf=4 rb=10)
+

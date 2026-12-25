@@ -45,7 +45,7 @@ MEASUREMENTS_TO_EXTRACT=(
     "vin_test_avg|Feedback test voltage — average (V)"
 )
 
-for cmd in ngspice script realpath sha256sum git find sort xargs; do
+for cmd in ngspice script realpath sha256sum find sort xargs; do
     command -v "$cmd" >/dev/null 2>&1 || {
         echo "Error: required command not found: $cmd" >&2
         exit 127
@@ -61,13 +61,49 @@ CIRCUIT_FILE=$(realpath "$CIRCUIT_INPUT")
 WORK_DIR=$(dirname "$CIRCUIT_FILE")
 CIRCUIT_NAME=$(basename "$CIRCUIT_FILE")
 
+# Locate the recorder and its project directory independently of Git.
+SCRIPT_PATH=$(realpath "$0")
+SCRIPT_DIR=$(dirname "$SCRIPT_PATH")
+SCRIPT_ROOT=$(dirname "$SCRIPT_DIR")
+
 # Store experiment records at the Git repository root. If the circuit is not
 # inside a Git repository, fall back to the circuit's directory.
 if git -C "$WORK_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     PROJECT_ROOT=$(git -C "$WORK_DIR" rev-parse --show-toplevel)
 else
-    PROJECT_ROOT="$WORK_DIR"
+    PROJECT_ROOT="$SCRIPT_ROOT"
 fi
+
+# SVG-to-PNG conversion tool, included with every simulation record.
+# SVG-to-PNG conversion tool, included in the circuit directory if missing.
+SVG_TO_PNG_TOOL="$SCRIPT_DIR/_a-tool-svg-to-png.sh"
+SVG_TO_PNG_DEST="$WORK_DIR/_a-tool-svg-to-png.sh"
+
+[[ -f "$SVG_TO_PNG_TOOL" ]] || {
+    echo "Error: SVG-to-PNG tool not found: $SVG_TO_PNG_TOOL" >&2
+    exit 2
+}
+
+if [[ ! -f "$SVG_TO_PNG_DEST" ]]; then
+    cp -p -- "$SVG_TO_PNG_TOOL" "$SVG_TO_PNG_DEST"
+    echo "Copied the SVG-to-PNG tool into the circuit directory."
+fi
+
+
+# PDF-to-PNG conversion tool: install in the circuit directory if missing.
+PDF_TO_PNG_TOOL="$SCRIPT_DIR/_a-tool-pdf-to-png.sh"
+PDF_TO_PNG_DEST="$WORK_DIR/_a-tool-pdf-to-png.sh"
+
+[[ -f "$PDF_TO_PNG_TOOL" ]] || {
+    echo "Error: PDF-to-PNG tool not found: $PDF_TO_PNG_TOOL" >&2
+    exit 2
+}
+
+if [[ ! -f "$PDF_TO_PNG_DEST" ]]; then
+    cp -p -- "$PDF_TO_PNG_TOOL" "$PDF_TO_PNG_DEST"
+    echo "Copied the PDF-to-PNG tool into the circuit directory."
+fi
+
 
 STARTED_ISO=$(date --iso-8601=seconds)
 RUN_ID="$(basename "$WORK_DIR")-$(basename "$CIRCUIT_FILE" .cir)-$(date '+%Y.%m.%d-%H%M%S')"
@@ -101,17 +137,17 @@ for README_FILE in "$WORK_DIR/README.md" "$WORK_DIR/readme.md"; do
     fi
 done
 
+WORK_DIR_REL=$(realpath --relative-to="$PROJECT_ROOT" "$WORK_DIR")
+CIRCUIT_FILE_REL=$(realpath --relative-to="$PROJECT_ROOT" "$CIRCUIT_FILE")
+
 {
     echo "Simulation ID: $RUN_ID"
     echo "Started:      $STARTED_ISO"
-    echo "Host:         $(hostname)"
-    echo "User:         $(id -un)"
-    echo "Working dir:  $WORK_DIR"
-    echo "Project root: $PROJECT_ROOT"
-    echo "Circuit file: $CIRCUIT_FILE"
+    echo "Working dir:  $WORK_DIR_REL"
+    echo "Circuit file: $CIRCUIT_FILE_REL"
     printf 'Command:      ngspice'
     printf ' %q' "${NGSPICE_ARGS[@]}"
-    printf ' %q\n' "$CIRCUIT_FILE"
+    printf ' %q\n' "$CIRCUIT_FILE_REL"
     echo
     echo "--- ngspice version ---"
     ngspice --version 2>&1 | head -n 8
@@ -122,34 +158,33 @@ done
         echo "${PRETTY_NAME:-Unknown Linux distribution}"
     fi
     echo
-    echo "--- Kernel ---"
-    uname -a
-    echo
     echo "--- Archived dependencies ---"
     [[ -d "$RUN_DIR/models" ]] && echo "SPICE models: models/ (copied)" || echo "SPICE models: no models/ directory found"
     [[ -f "$RUN_DIR/.spiceinit" ]] && echo ".spiceinit: copied" || echo ".spiceinit: not found"
     echo
-    echo "--- Git state at start of run ---"
-    if git -C "$WORK_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-        echo "Repository: $(git -C "$WORK_DIR" rev-parse --show-toplevel)"
-        echo "HEAD:       $(git -C "$WORK_DIR" rev-parse HEAD 2>/dev/null || true)"
-        echo "Working tree status:"
-        git -C "$WORK_DIR" status --short
-        echo
-        echo "Uncommitted tracked changes (unstaged):"
-        git -C "$WORK_DIR" diff --no-ext-diff --binary
-        echo
-        echo "Staged changes:"
-        git -C "$WORK_DIR" diff --cached --no-ext-diff --binary
+
+    echo "--- Git ---"
+    if git -C "$PROJECT_ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        echo "Repository: $(basename "$PROJECT_ROOT")"
+        echo "Branch:    $(git -C "$PROJECT_ROOT" branch --show-current)"
+        echo "Commit:    $(git -C "$PROJECT_ROOT" rev-parse --short HEAD)"
+
+        echo "Changes:"
+        GIT_STATUS=$(git -C "$PROJECT_ROOT" status --short \
+            --untracked-files=normal -- . \
+            ':(exclude)simulations/**' \
+            ':(exclude).obsidian/**')
+
+        if [[ -n "$GIT_STATUS" ]]; then
+            echo "$GIT_STATUS"
+        else
+            echo "Clean"
+        fi
     else
-        echo "No Git repository found from the circuit directory."
+        echo "No Git repository found."
     fi
 } > "$RUN_DIR/metadata.txt"
 
-if git -C "$WORK_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-    git -C "$WORK_DIR" status --short > "$RUN_DIR/git-status.txt"
-    git -C "$WORK_DIR" rev-parse HEAD > "$RUN_DIR/git-head.txt" 2>/dev/null || true
-fi
 
 echo
 echo "Starting ngspice. The terminal session will be recorded in:"
@@ -183,18 +218,15 @@ done < <(find "$WORK_DIR" \
     \( -type d \( -name .git -o -name models -o -name Simulations -o -name simulations \) -prune \) -o \
     \( -type f -newer "$MARKER" ! -name README.md ! -name readme.md ! -name .spiceinit -print0 \))
 
+# Include the SVG-to-PNG conversion tool alongside the generated images.
+cp -p -- "$SVG_TO_PNG_TOOL" "$RUN_DIR/generated/_a-tool-svg-to-png.sh"
+
 FINISHED_ISO=$(date --iso-8601=seconds)
 {
     echo
     echo "Finished:     $FINISHED_ISO"
     echo "Exit status:  $NGSPICE_EXIT"
 } >> "$RUN_DIR/metadata.txt"
-
-(
-    cd "$RUN_DIR" || exit 1
-    find . -type f ! -name SHA256SUMS -print0 |
-        sort -z | xargs -0 -r sha256sum
-) > "$RUN_DIR/SHA256SUMS"
 
 cat > "$RUN_DIR/README.md" <<EOF2
 ---
@@ -217,7 +249,7 @@ tags:
 - [Terminal log](terminal.log)
 - [Exact circuit file](circuit.cir)
 - [Project README snapshot](context/project-readme-at-run.md)
-- Generated files: `generated/` (plots, data exports etc.)
+- Generated files: \`generated/\` (plots, data exports etc.)
 
 ## Run details
 
@@ -286,6 +318,12 @@ for ITEM in "${MEASUREMENTS_TO_EXTRACT[@]}"; do
     fi
 done
 
+
+(
+    cd "$RUN_DIR" || exit 1
+    find . -type f ! -name SHA256SUMS -print0 |
+        sort -z | xargs -0 -r sha256sum
+) > "$RUN_DIR/SHA256SUMS"
 
 echo
 echo "Simulation record saved to:"
