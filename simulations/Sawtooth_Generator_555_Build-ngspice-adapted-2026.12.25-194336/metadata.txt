@@ -1,0 +1,36 @@
+Simulation ID: Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-194336
+Started:      2026-12-25T19:43:36+01:00
+Working dir:  circuits/Sawtooth_Generator_555_Build
+Circuit file: circuits/Sawtooth_Generator_555_Build/ngspice-adapted.cir
+Command:      ngspice -b circuits/Sawtooth_Generator_555_Build/ngspice-adapted.cir
+
+--- ngspice version ---
+******
+** ngspice-43 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2024, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+
+--- OS ---
+Ubuntu 22.04.5 LTS
+
+--- Archived dependencies ---
+SPICE models: models/ (copied)
+.spiceinit: copied
+
+--- Git ---
+Repository: ngspice-simulation-recorder
+Branch:    main
+Commit:    bee934b
+Changes:
+ M circuits/Sawtooth_Generator_555_Build/Sawtooth_Generator_555_Build.cir
+ M circuits/Sawtooth_Generator_555_Build/Sawtooth_Generator_555_Build.kicad_pro
+ M circuits/Sawtooth_Generator_555_Build/Sawtooth_Generator_555_Build.kicad_sch
+ M circuits/Sawtooth_Generator_555_Build/ngspice-adapted.cir
+?? circuits/Sawtooth_Generator_555_Build/Sawtooth_Generator_555_Build.wbk
+
+Finished:     2026-12-25T19:43:37+01:00
+Exit status:  0

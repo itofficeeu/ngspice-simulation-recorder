@@ -1625,7 +1625,7 @@
 		)
 		(uuid "9470ed2d-cb16-4e59-b680-13f8e5779be7")
 	)
-	(text_box "21.72 kHz Linear-Sawtooth Generator - 5 mA Charging Current\n\nCapable of driving a transistor base. - Based on the 555-timer"
+	(text_box "21.23 kHz Linear-Sawtooth Generator - 5 mA Charging Current\n\nCapable of driving a transistor base. - Based on the 555-timer"
 		(exclude_from_sim no)
 		(at 55.88 59.69 0)
 		(size 115.57 8.89)
@@ -3146,7 +3146,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18n"
+		(property "Value" "22n"
 			(at 100.33 114.3 0)
 			(effects
 				(font

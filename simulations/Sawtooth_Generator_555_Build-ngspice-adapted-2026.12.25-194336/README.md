@@ -1,8 +1,8 @@
 ---
 type: simulation
-simulation_id: "Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-183309"
-started: "2026-12-25T18:33:09+01:00"
-finished: "2026-12-25T18:33:10+01:00"
+simulation_id: "Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-194336"
+started: "2026-12-25T19:43:36+01:00"
+finished: "2026-12-25T19:43:37+01:00"
 exit_status: "0"
 tags:
   - electronics
@@ -10,7 +10,7 @@ tags:
   - ngspice
 ---
 
-# ngspice simulation — Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-183309
+# ngspice simulation — Sawtooth_Generator_555_Build-ngspice-adapted-2026.12.25-194336
 
 ## Archived files
 
@@ -22,8 +22,8 @@ tags:
 
 ## Run details
 
-- Started: 2026-12-25T18:33:09+01:00
-- Finished: 2026-12-25T18:33:10+01:00
+- Started: 2026-12-25T19:43:36+01:00
+- Finished: 2026-12-25T19:43:37+01:00
 - Circuit: `ngspice-adapted.cir`
 - ngspice exit status: 0
 
@@ -49,8 +49,8 @@ The following numerical values are extracted from the ngspice terminal log. The 
 | Voltage across R1 — minimum (V) | Not found in log |
 | Sawtooth period (s) | Not found in log |
 | Sawtooth frequency (Hz) | Not found in log |
-| Sawtooth voltage — minimum (V) | 1.758878e-02 |
-| Sawtooth voltage — maximum (V) | 8.082819e+00 |
+| Sawtooth voltage — minimum (V) | 1.921111e-02 |
+| Sawtooth voltage — maximum (V) | 8.072146e+00 |
 | Sawtooth peak-to-peak voltage (V) | Unrecognized result |
 | Q101 input resistor current — average (A) | Not found in log |
 | Q101 input resistor current — minimum (A) | Not found in log |

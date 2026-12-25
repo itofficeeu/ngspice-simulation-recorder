@@ -1,4 +1,4 @@
-Script started on 2026-12-25 18:33:09+01:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="151" LINES="43"]
+Script started on 2026-12-25 19:43:36+01:00 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="151" LINES="43"]
 
 Note: Compatibility modes selected: ps
 
@@ -38,8 +38,8 @@ Note: Transient op finished successfully
 
 No. of Data Rows : 1
 v(square_wave) = 1.200000e+01
-v(sawtooth) = 2.392842e+00
-v(net-_q1-c_) = 2.392842e+00
+v(sawtooth) = 2.000733e+00
+v(net-_q1-c_) = 2.000733e+00
 v(net-_d3-k_) = 1.060858e+01
 
 2. Transient Analysis
@@ -63,26 +63,29 @@ Initial Transient Solution
 Node                                   Voltage
 ----                                   -------
 net-_d2-a_                                  12
-net-_q1-e_                             11.2977
+net-_q1-c_                             1.83444
+net-_d3-k_                             10.6086
+net-_q1-e_                             11.2976
+net-_d2-k_                             11.3043
+sawtooth                               1.83444
 xu1.resi                                    12
-xu1.trgi                               2.22627
-net-_q1-c_                             2.22655
-xu1.thri                               2.22622
+xu1.trgi                               1.83422
+xu1.thri                               1.83418
 xu1.conti                                    8
 net-_d1-a_                                   8
 xu1.qff                                      1
-xu1.gout                            1.8584e-06
-xu1.trgo                                 4.653
+xu1.gout                           8.78516e-07
+xu1.trgo                               4.65219
 xu1.xmn3.10                               0.14
-xu1.23                                0.169898
+xu1.23                                0.168869
 xu1.thrs                               7.40404
 xu1.xmn5.10                               0.14
 xu1.25                                0.150924
-xu1.reso                           0.000245867
+xu1.reso                           0.000235926
 xu1.15                               0.0395409
 xu1.xmp9.10                              11.15
 xu1.xmp6.10                              11.15
-xu1.trgs                               4.65365
+xu1.trgs                               4.65272
 xu1.xmp5.10                              11.15
 xu1.thro                                11.995
 xu1.xmp1.10                              11.86
@@ -95,50 +98,47 @@ xu1.xrsff.xu2.out_vmeas_2                    1
 xu1.xrsff.xu2.eout_int1                      1
 xu1.xrsff.xu2.1                      0.0896861
 xu1.xrsff.xu2.e1_int1                0.0896861
-square_wave                            11.9999
+square_wave                            12.0001
 xu1.trgc                                     4
 xu1.32                                       2
 xu1.33                                       6
 xu1.34                                      10
-net-_d2-k_                             11.3043
-net-_d3-k_                             10.6086
-sawtooth                               2.22655
 b.xu1.xrsff.xu2.be1#branch                   0
 b.xu1.xrsff.xu2.beout#branch                 0
 v.xu1.xrsff.xu2.v_eout#branch           -2e-12
 b.xu1.xrsff.xu1.beout#branch                 0
 v.xu1.xrsff.xu1.v_eout#branch                0
 b.xu1.xib.bgb#branch                         0
-v.xu1.xmp1.v1#branch               6.08239e-07
+v.xu1.xmp1.v1#branch                6.0835e-07
 v.xu1.xmn5.v1#branch               7.58951e-08
-v.xu1.xmn3.v1#branch               1.00849e-06
+v.xu1.xmn3.v1#branch               9.73791e-07
 e.xu1.xrsff.xu2.e1#branch                    0
 e.xu1.xrsff.xu2.eout#branch             -2e-12
 e.xu1.xrsff.xu1.eout#branch                  0
-v1#branch                           -0.0405001
-v.xu1.xmp5.v1#branch               7.49635e-12
+v.xu1.xmp5.v1#branch               7.49728e-12
 v.xu1.xmp6.v1#branch               1.19991e-11
 v.xu1.xmp9.v1#branch               1.21498e-11
+v1#branch                            0.0230021
 
- Reference value :  2.71845e-05 Reference value :  1.82687e-04
-No. of Data Rows : 3558
+ Reference value :  3.54291e-05 Reference value :  2.24290e-04
+No. of Data Rows : 3170
 
 3. Signal Measurements
 
-period_s            =  3.884395e-05 targ=  8.591562e-05 trig=  4.707167e-05
-saw_min             =  1.758878e-02 at=  1.062934e-04
-saw_max             =  8.082819e+00 at=  1.825479e-04
-saw_avg             =  4.079737e+00 from=  5.000000e-05 to=  3.000000e-04
-square_min          =  -3.277501e-01 at=  2.228047e-04
-square_max          =  1.247761e+01 at=  2.990518e-04
-period_s = 3.884395e-05
-frequency = 2.574403e+04
-saw_min = 1.758878e-02
-saw_max = 8.082819e+00
-saw_pp = 8.065230e+00
-saw_avg = 4.079737e+00
-square_min = -3.27750e-01
-square_max = 1.247761e+01
+period_s            =  4.711184e-05 targ=  1.064985e-04 trig=  5.938661e-05
+saw_min             =  1.921111e-02 at=  2.723899e-04
+saw_max             =  8.072146e+00 at=  2.709393e-04
+saw_avg             =  3.935742e+00 from=  5.000000e-05 to=  3.000000e-04
+square_min          =  -6.088577e-01 at=  1.310481e-04
+square_max          =  1.247395e+01 at=  2.238266e-04
+period_s = 4.711184e-05
+frequency = 2.122609e+04
+saw_min = 1.921111e-02
+saw_max = 8.072146e+00
+saw_pp = 8.052935e+00
+saw_avg = 3.935742e+00
+square_min = -6.08858e-01
+square_max = 1.247395e+01
 
 4. Exporting SVG Graphs
 
@@ -153,4 +153,4 @@ Simulation completed
 -----------------------------------------
 Note: Simulation executed from .control section 
 
-Script done on 2026-12-25 18:33:10+01:00 [COMMAND_EXIT_CODE="0"]
+Script done on 2026-12-25 19:43:37+01:00 [COMMAND_EXIT_CODE="0"]

@@ -5,17 +5,17 @@
 .model __D2 D
 .model __D1 D
 
-R1 Net-_D2-A_ Net-_Q1-E_ 180
-XU1 Net-_Q1-C_ Net-_D1-A_ Net-_Q1-C_ Net-_D2-A_ Square_Wave Net-_Q1-C_ Net-_D2-A_ GND TLC555_6
+V1 Net-_D2-A_ GND DC 12 
+C2 Net-_Q1-C_ GND 22n
+Q1 Net-_Q1-C_ Net-_D3-K_ Net-_Q1-E_ 2N3906
+R2 Net-_D3-K_ GND 2.2k
 D3 Net-_D2-K_ Net-_D3-K_ __D3
 D2 Net-_D2-A_ Net-_D2-K_ __D2
-V1 Net-_D2-A_ GND DC 12 
-C2 Net-_Q1-C_ GND 18n
-R2 Net-_D3-K_ GND 2.2k
-Q1 Net-_Q1-C_ Net-_D3-K_ Net-_Q1-E_ 2N3906
-D1 Net-_D1-A_ Square_Wave __D1
-C1 Net-_D2-A_ GND 0.1u
 R3 Net-_Q1-C_ Sawtooth 10k
+XU1 Net-_Q1-C_ Net-_D1-A_ Net-_Q1-C_ Net-_D2-A_ Square_Wave Net-_Q1-C_ Net-_D2-A_ GND TLC555_6
+C1 Net-_D2-A_ GND 0.1u
+D1 Net-_D1-A_ Square_Wave __D1
+R1 Net-_D2-A_ Net-_Q1-E_ 180
 .end
 
 
